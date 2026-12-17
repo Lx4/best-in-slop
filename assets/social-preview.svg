@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
+  <title id="title">Best in Slop</title>
+  <desc id="description">The right model, exact version and effort for each job. Four equipped slots for new web UI, long unattended coding runs, code review and desktop control.</desc>
+  <rect width="1280" height="640" fill="#101114"/>
+
+  <!-- Dither along opposite edges. -->
+  <g fill="#C0FA48">
+    <g transform="translate(0 320)">
+      <path opacity=".13" d="M0 192h8v8H0z M16 224h8v8h-8z M32 240h8v8h-8z M0 240h8v8H0z
+        M16 256h8v8h-8z M48 256h8v8h-8z M80 272h8v8h-8z M32 272h8v8h-8z M0 272h8v8H0z
+        M16 288h8v8h-8z M48 288h8v8h-8z M96 288h8v8h-8z M0 304h8v8H0z M64 304h8v8h-8z M144 304h8v8h-8z"/>
+      <path opacity=".36" d="M0 256h8v8H0z M16 304h8v8h-8z M32 288h8v8h-8z M64 272h8v8h-8z M112 304h8v8h-8z"/>
+      <path opacity=".72" d="M0 288h8v8H0z M32 304h8v8h-8z M48 224h8v8h-8z"/>
+    </g>
+    <g transform="translate(1280 320) rotate(180)">
+      <path opacity=".13" d="M0 192h8v8H0z M16 224h8v8h-8z M32 240h8v8h-8z M0 240h8v8H0z
+        M16 256h8v8h-8z M48 256h8v8h-8z M80 272h8v8h-8z M32 272h8v8h-8z M0 272h8v8H0z
+        M16 288h8v8h-8z M48 288h8v8h-8z M96 288h8v8h-8z M0 304h8v8H0z M64 304h8v8h-8z M144 304h8v8h-8z"/>
+      <path opacity=".36" d="M0 256h8v8H0z M16 304h8v8h-8z M32 288h8v8h-8z M64 272h8v8h-8z M112 304h8v8h-8z"/>
+      <path opacity=".72" d="M0 288h8v8H0z M32 304h8v8h-8z M48 224h8v8h-8z"/>
+    </g>
+  </g>
+
+  <g transform="translate(96 68) scale(8)">
+    <path fill="#101114" d="M3 0H29V1H31V3H32V29H31V31H29V32H3V31H1V29H0V3H1V1H3Z"/>
+    <path fill="#F5F4EB" d="M2 12V4H4V2H12V5H5V12Z M20 2H28V4H30V12H27V5H20Z
+      M30 20V28H28V30H22V27H27V20Z M11 30H4V28H2V20H5V27H11Z"/>
+    <path fill="#C0FA48" d="M10 7H24V11H13V14H22V16H24V23H22V25H20V27H18V25H16V30H13V25H8V21H19V18H10V16H8V9H10Z"/>
+  </g>
+  <g transform="translate(0 36)" font-family="ui-sans-serif, system-ui, sans-serif" fill="#F5F4EB">
+    <text x="384" y="176" font-size="149" font-weight="900" letter-spacing="-3" textLength="796" lengthAdjust="spacingAndGlyphs">Best in <tspan fill="#C0FA48">Slop</tspan></text>
+    <text x="392" y="249" font-size="34" font-weight="500" textLength="783" lengthAdjust="spacingAndGlyphs">The right model, exact version and effort for each job.</text>
+  </g>
+
+  <!-- The slots repeat the stepped corners of the mark. -->
+  <g transform="translate(92 370)">
+    <g fill="#202226">
+      <path d="M0 8H8V0H254V8H262V180H254V188H8V180H0Z"/>
+      <path transform="translate(278)" d="M0 8H8V0H254V8H262V180H254V188H8V180H0Z"/>
+      <path transform="translate(556)" d="M0 8H8V0H254V8H262V180H254V188H8V180H0Z"/>
+      <path transform="translate(834)" d="M0 8H8V0H254V8H262V180H254V188H8V180H0Z"/>
+    </g>
+    <g fill="#F5F4EB" opacity=".42">
+      <path d="M0 32V8H8V0H32V5H10V10H5V32Z M262 156V180H254V188H230V183H252V178H257V156Z"/>
+      <path transform="translate(278)" d="M0 32V8H8V0H32V5H10V10H5V32Z M262 156V180H254V188H230V183H252V178H257V156Z"/>
+      <path transform="translate(556)" d="M0 32V8H8V0H32V5H10V10H5V32Z M262 156V180H254V188H230V183H252V178H257V156Z"/>
+      <path transform="translate(834)" d="M0 32V8H8V0H32V5H10V10H5V32Z M262 156V180H254V188H230V183H252V178H257V156Z"/>
+    </g>
+
+    <!-- Window, terminal, magnifier and pointer. -->
+    <g fill="#C0FA48">
+      <path transform="translate(24 30)" fill-rule="evenodd" d="M0 0H32V28H0Z M4 8V24H11V8Z M15 8V24H28V8Z"/>
+      <path transform="translate(302 30)" d="M0 0H6V4H10V8H14V12H18V16H14V20H10V24H6V28H0V22H4V18H8V15H11V13H8V10H4V6H0Z M16 23H32V28H16Z"/>
+      <path transform="translate(580 28)" fill-rule="evenodd" d="M6 0H18V3H21V6H24V18H21V21H25V24H29V28H32V32H26V29H22V25H18V24H6V21H3V18H0V6H3V3H6Z M8 5V8H5V16H8V19H16V16H19V8H16V5Z"/>
+      <path transform="translate(861 28)" d="M0 0H4V4H8V8H12V12H16V16H20V20H24V22H14V26H17V32H11V28H9V24H6V26H3V29H0Z"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#C0FA48" font-size="22" font-weight="700" letter-spacing="1">
+      <text x="70" y="52">NEW WEB UI</text>
+      <text x="348" y="52">UNATTENDED</text>
+      <text x="626" y="52">CODE REVIEW</text>
+      <text x="904" y="52">DESKTOP</text>
+    </g>
+    <g font-family="ui-sans-serif, system-ui, sans-serif" fill="#F5F4EB" font-size="28" font-weight="750" letter-spacing="-.7">
+      <text x="22" y="105" textLength="177" lengthAdjust="spacingAndGlyphs">GPT-6.3 Astra</text>
+      <text x="300" y="105" textLength="214" lengthAdjust="spacingAndGlyphs">Claude Fable 5.2</text>
+      <text x="578" y="105" textLength="210" lengthAdjust="spacingAndGlyphs">Claude Opus 5.5</text>
+      <text x="856" y="105" textLength="173" lengthAdjust="spacingAndGlyphs">GPT-6.1 Terra</text>
+    </g>
+
+    <!-- Five ticks follow the effort scale from low to max. -->
+    <g transform="translate(24 139)" fill="#C0FA48">
+      <path d="M0 0H15V15H0Z M20 0H35V15H20Z M40 0H55V15H40Z"/>
+      <path transform="translate(278)" d="M0 0H15V15H0Z M20 0H35V15H20Z M40 0H55V15H40Z M60 0H75V15H60Z"/>
+      <path transform="translate(556)" d="M0 0H15V15H0Z M20 0H35V15H20Z M40 0H55V15H40Z"/>
+      <path transform="translate(834)" d="M0 0H15V15H0Z M20 0H35V15H20Z"/>
+      <g fill="#F5F4EB" opacity=".2">
+        <path d="M60 0H75V15H60Z M80 0H95V15H80Z"/>
+        <path transform="translate(278)" d="M80 0H95V15H80Z"/>
+        <path transform="translate(556)" d="M60 0H75V15H60Z M80 0H95V15H80Z"/>
+        <path transform="translate(834)" d="M40 0H55V15H40Z M60 0H75V15H60Z M80 0H95V15H80Z"/>
+      </g>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#F5F4EB" font-size="24" font-weight="600">
+      <text x="136" y="154">high</text>
+      <text x="414" y="154">xhigh</text>
+      <text x="692" y="154">high</text>
+      <text x="970" y="154">medium</text>
+    </g>
+  </g>
+</svg>

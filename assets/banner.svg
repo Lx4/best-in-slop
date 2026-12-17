@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title description">
+  <title id="title">Best in Slop</title>
+  <desc id="description">The right model, exact version and effort for each job.</desc>
+  <rect width="1280" height="320" fill="#101114"/>
+
+  <!-- Dither along opposite edges. -->
+  <g fill="#C0FA48">
+    <path opacity=".13" d="M0 192h8v8H0z M16 224h8v8h-8z M32 240h8v8h-8z M0 240h8v8H0z
+      M16 256h8v8h-8z M48 256h8v8h-8z M80 272h8v8h-8z M32 272h8v8h-8z M0 272h8v8H0z
+      M16 288h8v8h-8z M48 288h8v8h-8z M96 288h8v8h-8z M0 304h8v8H0z M64 304h8v8h-8z M144 304h8v8h-8z"/>
+    <path opacity=".36" d="M0 256h8v8H0z M16 304h8v8h-8z M32 288h8v8h-8z M64 272h8v8h-8z M112 304h8v8h-8z"/>
+    <path opacity=".72" d="M0 288h8v8H0z M32 304h8v8h-8z M48 224h8v8h-8z"/>
+    <g transform="translate(1280 320) rotate(180)">
+      <path opacity=".13" d="M0 192h8v8H0z M16 224h8v8h-8z M32 240h8v8h-8z M0 240h8v8H0z
+        M16 256h8v8h-8z M48 256h8v8h-8z M80 272h8v8h-8z M32 272h8v8h-8z M0 272h8v8H0z
+        M16 288h8v8h-8z M48 288h8v8h-8z M96 288h8v8h-8z M0 304h8v8H0z M64 304h8v8h-8z M144 304h8v8h-8z"/>
+      <path opacity=".36" d="M0 256h8v8H0z M16 304h8v8h-8z M32 288h8v8h-8z M64 272h8v8h-8z M112 304h8v8h-8z"/>
+      <path opacity=".72" d="M0 288h8v8H0z M32 304h8v8h-8z M48 224h8v8h-8z"/>
+    </g>
+  </g>
+
+  <g transform="translate(96 32) scale(8)">
+    <path fill="#101114" d="M3 0H29V1H31V3H32V29H31V31H29V32H3V31H1V29H0V3H1V1H3Z"/>
+    <path fill="#F5F4EB" d="M2 12V4H4V2H12V5H5V12Z M20 2H28V4H30V12H27V5H20Z
+      M30 20V28H28V30H22V27H27V20Z M11 30H4V28H2V20H5V27H11Z"/>
+    <path fill="#C0FA48" d="M10 7H24V11H13V14H22V16H24V23H22V25H20V27H18V25H16V30H13V25H8V21H19V18H10V16H8V9H10Z"/>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" fill="#F5F4EB">
+    <text x="384" y="176" font-size="149" font-weight="900" letter-spacing="-3" textLength="796" lengthAdjust="spacingAndGlyphs">Best in <tspan fill="#C0FA48">Slop</tspan></text>
+    <text x="392" y="249" font-size="34" font-weight="500" textLength="783" lengthAdjust="spacingAndGlyphs">The right model, exact version and effort for each job.</text>
+  </g>
+</svg>

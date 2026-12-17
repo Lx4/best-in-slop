@@ -2,7 +2,7 @@
 
 Decisions only: picks, fallbacks and avoid entries added, changed or removed, and schema changes. Newest first.
 
-## 2026-12-17 — Restructure: single source of truth (schema 2)
+## 2026-12-17: Restructure: single source of truth (schema 2)
 
 No pick changed. No score, price or claim was re-verified in this entry; every `checked` date is carried over from the initial version.
 
@@ -16,7 +16,7 @@ No pick changed. No score, price or claim was re-verified in this entry; every `
 - Removed the ASD-STE100 declaration. The text stays in plain, short sentences.
 - Added `AGENTS.md` (repo rules) and `UPDATE.md` (weekly procedure).
 
-## 2026-12-17 — Initial version
+## 2026-12-17: Initial version
 
 - Created the stack: the exact model, version and reasoning effort for each use case.
 - Coding with agents:

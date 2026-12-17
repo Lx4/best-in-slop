@@ -108,11 +108,17 @@ def render(d):
     w = o.append
     w("<!-- GENERATED from stack.yaml by scripts/render.py. Do not edit by hand. -->")
     w("")
-    w("# BiS — Best in Slop")
+    w('<p align="center"><img src="assets/banner.svg" alt="Best in Slop: the right model, exact version and effort for each job" width="100%"></p>')
     w("")
-    w("*Best in Slot, for your AI equipment: the right model, exact version and effort for each job.*")
+    w("# Best in Slop")
     w("")
-    w(f"**Last updated: {d['updated']}** · source of truth: [`stack.yaml`](stack.yaml) · history: [`CHANGELOG.md`](CHANGELOG.md)")
+    w("**Which AI model, which exact version, which effort, for which job.** "
+      "One table, re-checked every week. Every pick says what backs it: a benchmark, a vendor claim, or just a post on X.")
+    w("")
+    w("Best in Slot, for your AI gear.")
+    w("")
+    w(f"**Last updated: {d['updated']}** · [`stack.yaml`](stack.yaml) is the source of truth · [changelog](CHANGELOG.md) · "
+      "![check](https://github.com/Lx4/best-in-slop/actions/workflows/check.yml/badge.svg)")
     w("")
     w(d["scope"])
     w("")
@@ -131,6 +137,18 @@ def render(d):
     for k, v in d["confidence_levels"].items():
         w(f"- `{k}`: {v}")
     w("")
+    w("## Give it to your agent")
+    w("")
+    w("Add this line to your `CLAUDE.md`, `AGENTS.md` or system prompt:")
+    w("")
+    w("> Before you choose a model or a reasoning effort for a task, read "
+      "https://raw.githubusercontent.com/Lx4/best-in-slop/main/stack.yaml and follow the rule whose `when` matches the task.")
+    w("")
+    w("## Disagree?")
+    w("")
+    w("Good. [Open an issue](https://github.com/Lx4/best-in-slop/issues/new) with a link. "
+      "A benchmark beats a vendor claim, and a vendor claim beats a post. Picks change when the evidence does.")
+    w("")
     w("## Avoid")
     w("")
     w("| Model | For | Why | Backed by |")
@@ -147,7 +165,7 @@ def render(d):
             w("")
             w(f"### {group}")
         w("")
-        w(f"**`{r['job']}`** — {r['when']}")
+        w(f"**`{r['job']}`**: {r['when']}")
         w("")
         w(f"- Pick: {pick_text(d, r['pick'])}")
         for f in r.get("fallbacks", []):
@@ -205,6 +223,10 @@ def main():
             print(f"error: {x}", file=sys.stderr)
         sys.exit(1)
     out = render(d)
+    raw = (ROOT / "stack.yaml").read_text()
+    if "\u2014" in raw or "\u2014" in out:
+        print("error: em dash found. Use a colon, a comma or a new sentence.", file=sys.stderr)
+        sys.exit(1)
     readme = ROOT / "README.md"
     if "--check" in sys.argv:
         if not readme.exists() or readme.read_text() != out:

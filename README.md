@@ -1,10 +1,14 @@
 <!-- GENERATED from stack.yaml by scripts/render.py. Do not edit by hand. -->
 
-# BiS — Best in Slop
+<p align="center"><img src="assets/banner.svg" alt="Best in Slop: the right model, exact version and effort for each job" width="100%"></p>
 
-*Best in Slot, for your AI equipment: the right model, exact version and effort for each job.*
+# Best in Slop
 
-**Last updated: 2026-12-17** · source of truth: [`stack.yaml`](stack.yaml) · history: [`CHANGELOG.md`](CHANGELOG.md)
+**Which AI model, which exact version, which effort, for which job.** One table, re-checked every week. Every pick says what backs it: a benchmark, a vendor claim, or just a post on X.
+
+Best in Slot, for your AI gear.
+
+**Last updated: 2026-12-17** · [`stack.yaml`](stack.yaml) is the source of truth · [changelog](CHANGELOG.md) · ![check](https://github.com/Lx4/best-in-slop/actions/workflows/check.yml/badge.svg)
 
 One opinionated stack: the best pick for each job, with a budget pick where one exists. Each pick is an exact model, version and reasoning effort, because sibling versions (for example GPT-6.2 Astra and GPT-6.3 Astra) perform very differently.
 
@@ -40,6 +44,16 @@ Find your job in the `When` column and use that row.
 - `practitioner`: Isolated practitioner posts on X. Not a benchmark.
 - `none`: No evidence recorded yet. Treat as a guess.
 
+## Give it to your agent
+
+Add this line to your `CLAUDE.md`, `AGENTS.md` or system prompt:
+
+> Before you choose a model or a reasoning effort for a task, read https://raw.githubusercontent.com/Lx4/best-in-slop/main/stack.yaml and follow the rule whose `when` matches the task.
+
+## Disagree?
+
+Good. [Open an issue](https://github.com/Lx4/best-in-slop/issues/new) with a link. A benchmark beats a vendor claim, and a vendor claim beats a post. Picks change when the evidence does.
+
 ## Avoid
 
 | Model | For | Why | Backed by |
@@ -54,20 +68,20 @@ Find your job in the `When` column and use that row.
 
 ### Web, UI, artifacts
 
-**`web_ui`** — New site, UI or artifact with no existing design system to follow.
+**`web_ui`**: New site, UI or artifact with no existing design system to follow.
 
 - Pick: GPT-6.3 Astra, `high`, in Codex / ChatGPT
 - Why: #1 on Arena WebDev (1,949). OpenAI reports that reviewers preferred its sites to GPT-6.2 Astra in nearly 4 of 5 comparisons.
 - Backed by: benchmark · evidence: [arena-webdev](https://arena.ai/leaderboard/code/webdev), [openai-astra-63-intro](https://openai.com/index/introducing-gpt-6-3-astra) · checked 2026-12-17
 
-**`web_ui_design_system`** — The result must follow an existing design system.
+**`web_ui_design_system`**: The result must follow an existing design system.
 
 - Pick: Claude Opus 5.5, `high`, in Claude Code
 - Fallback: Claude Fable 5.2, `high`, in Claude Code.
 - Why: Practitioners report that GPT-6.3 Astra does not follow an existing design system.
 - Backed by: practitioner · evidence: none mapped · checked 2026-12-17
 
-**`web_ui_budget`** — Web or UI work where cost per task matters.
+**`web_ui_budget`**: Web or UI work where cost per task matters.
 
 - Pick: Gemini 4 Neon, thinking `xhigh`, in API / Gemini app
 - Why: $2.44 per task on Arena WebDev.
@@ -75,33 +89,33 @@ Find your job in the `When` column and use that row.
 
 ### Coding with agents
 
-**`code_implementation`** — Implementing a feature or change, with you in the loop.
+**`code_implementation`**: Implementing a feature or change, with you in the loop.
 
 - Pick: Claude Opus 5.5, `high`, in Claude Code
 - Why: Strong implementation model. It avoids the overengineering that practitioners report for GPT-6.3 Astra when it writes code (also seen in practitioner bug audits).
 - Backed by: practitioner · evidence: none mapped · checked 2026-12-17
 
-**`code_long_unattended`** — Long agent run with nobody watching.
+**`code_long_unattended`**: Long agent run with nobody watching.
 
 - Pick: Claude Fable 5.2, `xhigh`, in Claude Code
 - Why: #1 on Agent Arena (1,433).
 - How: Claude Code sets Fable 5.2 to medium by default. Enter `/model fable`, then `/effort xhigh`.
 - Backed by: benchmark · evidence: [arena-agent](https://arena.ai/leaderboard/agent), [claude-code-model-config](https://code.claude.com/docs/en/model-config) · checked 2026-12-17
 
-**`code_small_verifiable`** — Small task whose result is easy to verify.
+**`code_small_verifiable`**: Small task whose result is easy to verify.
 
 - Pick: GPT-6.3 Astra, `medium`, in Codex
 - Why: Fast and cheap: 1,270 on Agent Arena at $0.80 per task.
 - How: It tends to overengineer. Keep the scope small and review the diff.
 - Backed by: benchmark · evidence: [arena-agent](https://arena.ai/leaderboard/agent) · checked 2026-12-17
 
-**`code_default_budget`** — Everyday coding where cost matters.
+**`code_default_budget`**: Everyday coding where cost matters.
 
 - Pick: Claude Opus 5.5, `medium`, in Claude Code
 - Why: This is the Claude Code default. Anthropic reports that Opus 5.5 at medium equals or exceeds Opus 5 at high on coding.
 - Backed by: vendor · evidence: [anthropic-opus-55](https://platform.claude.com/docs/en/models/opus-5-5/overview), [claude-code-model-config](https://code.claude.com/docs/en/model-config) · checked 2026-12-17
 
-**`code_perf_optimization`** — Performance optimization of existing code.
+**`code_perf_optimization`**: Performance optimization of existing code.
 
 - Pick: Gemini 4 Neon, thinking `high`, in API / Gemini app
 - Why: Practitioner reports only. `high` is the default thinking level.
@@ -109,14 +123,14 @@ Find your job in the `When` column and use that row.
 
 ### Planning and review
 
-**`planning`** — Planning, architecture, breaking work down before any code.
+**`planning`**: Planning, architecture, breaking work down before any code.
 
 - Pick: Claude Fable 5.2, `high`, in Claude Code
 - Fallback: Claude Opus 5.5, `high`, in Claude Code. For example to orchestrate GPT-6.3 Astra workers (practitioner opinion).
 - Why: No evidence recorded.
 - Backed by: none · evidence: none mapped · checked 2026-12-17
 
-**`code_review`** — Reviewing a diff, or triaging findings from another model.
+**`code_review`**: Reviewing a diff, or triaging findings from another model.
 
 - Pick: Claude Opus 5.5, `high`, in Claude Code
 - Fallback: Claude Fable 5.2, `xhigh`, in Claude Code. For delicate changes.
@@ -124,7 +138,7 @@ Find your job in the `When` column and use that row.
 - How: Since Claude Code 2.1.348, `/code-review` on Opus 5.5 and Fable below max effort hides minor findings. Add `--include-nits` to show them.
 - Backed by: vendor · evidence: [claude-code-model-config](https://code.claude.com/docs/en/model-config), [claude-code-changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · checked 2026-12-17
 
-**`bug_hunt_max_recall`** — You want the maximum number of bugs found and accept noise.
+**`bug_hunt_max_recall`**: You want the maximum number of bugs found and accept noise.
 
 - Pick: GPT-6.3 Astra, `max`, in Codex
 - Why: In a practitioner test with 105 bugs, it found the most bugs, but many of its additional findings were noise.
@@ -133,19 +147,19 @@ Find your job in the `When` column and use that row.
 
 ### Images
 
-**`image_best`** — Best image quality.
+**`image_best`**: Best image quality.
 
 - Pick: GPT Image 2.6 Sunburst, complexity `high`, in API / ChatGPT
 - Why: #1 on the Artificial Analysis image leaderboard (Elo 1,264). About $211 per 1k images. `high` is the default complexity.
 - Backed by: benchmark · evidence: [aa-image](https://artificialanalysis.ai/image/leaderboard/text-to-image), [openai-image-guide](https://developers.openai.com/api/docs/guides/image-generation) · checked 2026-12-17
 
-**`image_mid`** — Good image quality at about one sixth of the price.
+**`image_mid`**: Good image quality at about one sixth of the price.
 
 - Pick: Nano Banana 3, thinking `high`, in API / Gemini app
 - Why: Elo 1,212, about $34 per 1k images.
 - Backed by: benchmark · evidence: [aa-image](https://artificialanalysis.ai/image/leaderboard/text-to-image), [google-nano-banana-3](https://aistudio.google.com/docs/models/gemini-nano-banana-3) · checked 2026-12-17
 
-**`image_budget`** — Cheapest acceptable images, high volume.
+**`image_budget`**: Cheapest acceptable images, high volume.
 
 - Pick: FLUX 3.1 Image (Fast), in API
 - Why: $15 per 1k images.
@@ -153,19 +167,19 @@ Find your job in the `When` column and use that row.
 
 ### Video, audio, computer use
 
-**`video_audio_understanding`** — Understanding video or audio input.
+**`video_audio_understanding`**: Understanding video or audio input.
 
 - Pick: GPT-6.3 Astra, `medium`, in ChatGPT / Codex
 - Why: It has native audio input and video understanding.
 - Backed by: vendor · evidence: [openai-astra-63-model](https://developers.openai.com/api/docs/models/gpt-6.3-astra) · checked 2026-12-17
 
-**`video_editing`** — Creating or editing videos and animations.
+**`video_editing`**: Creating or editing videos and animations.
 
 - Pick: GPT-6.3 Astra, `high`, in Codex
 - Why: OpenAI states: "substantially better at creating and editing videos and animations". The claim that Fable is better for editing is practitioner opinion, and the reports are mixed.
 - Backed by: vendor · evidence: [openai-astra-63-intro](https://openai.com/index/introducing-gpt-6-3-astra) · checked 2026-12-17
 
-**`computer_use`** — Driving a desktop in real time.
+**`computer_use`**: Driving a desktop in real time.
 
 - Pick: GPT-6.1 Terra, `medium`, in ChatGPT desktop (Skydive)
 - Why: It powers Skydive, the real-time computer use feature from OpenAI. `medium` is the default. Availability differs by plan and region. No comparison with other vendors recorded.

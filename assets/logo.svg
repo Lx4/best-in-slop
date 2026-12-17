@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Best in Slop</title>
+  <g transform="scale(8)">
+    <path fill="#101114" d="M3 0H29V1H31V3H32V29H31V31H29V32H3V31H1V29H0V3H1V1H3Z"/>
+    <path fill="#F5F4EB" d="M2 12V4H4V2H12V5H5V12Z M20 2H28V4H30V12H27V5H20Z
+      M30 20V28H28V30H22V27H27V20Z M11 30H4V28H2V20H5V27H11Z"/>
+    <path fill="#C0FA48" d="M10 7H24V11H13V14H22V16H24V23H22V25H20V27H18V25H16V30H13V25H8V21H19V18H10V16H8V9H10Z"/>
+  </g>
+</svg>
