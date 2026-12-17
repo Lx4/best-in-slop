@@ -1,0 +1,151 @@
+version: 1
+last_updated: "2026-12-17"
+use_cases:
+  - id: artifacts_web_ui
+    name: "Artifacts, web, UI"
+    primary:
+      - model: "GPT"
+        version: "6.3 Astra"
+        effort: "high"
+        tool: "Codex / ChatGPT"
+        notes: "#1 Arena WebDev (1,949)"
+    alternatives:
+      - model: "Claude"
+        version: "Opus 5.5"
+        effort: "high"
+        tool: "Claude Code"
+        notes: "Use when the result must follow a design system (practitioner opinion)"
+      - model: "Claude"
+        version: "Fable 5.2"
+        effort: "high"
+        tool: "Claude Code"
+        notes: "Use when the result must follow a design system (practitioner opinion)"
+      - model: "Gemini"
+        version: "4 Neon"
+        effort: "xhigh"
+        tool: "API / Gemini app"
+        notes: "Cheaper: $2.44/task on WebDev"
+    avoid:
+      - "GPT-6.2 Astra"
+  - id: dev_agents
+    name: "Dev with agents"
+    primary:
+      - model: "Claude"
+        version: "Opus 5.5"
+        effort: "high"
+        tool: "Claude Code"
+        notes: "For code execution / implementation. It avoids the tendency of Astra to overengineer (practitioner opinion)"
+    alternatives:
+      - model: "Claude"
+        version: "Fable 5.2"
+        effort: "xhigh"
+        tool: "Claude Code"
+        notes: "For long unattended runs. #1 on Agent Arena (1,433). Claude Code sets Fable 5.2 to medium by default. Set the effort manually"
+      - model: "GPT"
+        version: "6.3 Astra"
+        effort: "medium"
+        tool: "Codex"
+        notes: "Only for small tasks that are easy to verify. It tends to overengineer (practitioner opinion)"
+      - model: "Claude"
+        version: "Opus 5.5"
+        effort: "medium"
+        tool: "Claude Code"
+        notes: "Cheaper default"
+      - model: "Gemini"
+        version: "4 Neon"
+        effort: "high"
+        tool: "API / Gemini app"
+        notes: "For performance optimization (practitioner opinion). high is the default"
+    avoid:
+      - "GPT-6.3 Astra for long unattended work (practitioner opinion)"
+      - "GPT-6.2 Astra"
+  - id: planning_architecture
+    name: "Planning and architecture"
+    primary:
+      - model: "Claude"
+        version: "Fable 5.2"
+        effort: "high"
+        tool: "Claude Code"
+    alternatives:
+      - model: "Claude"
+        version: "Opus 5.5"
+        effort: "high"
+        tool: "Claude Code"
+        notes: "For example, to orchestrate GPT-6.3 Astra workers (practitioner opinion)"
+    avoid:
+      - "GPT-6.2 Astra"
+  - id: code_review
+    name: "Code review and bug hunting"
+    primary:
+      - model: "Claude"
+        version: "Opus 5.5"
+        effort: "high"
+        tool: "Claude Code"
+        notes: "Practitioners trust it to triage findings"
+    alternatives:
+      - model: "Claude"
+        version: "Fable 5.2"
+        effort: "xhigh"
+        tool: "Claude Code"
+        notes: "For delicate changes"
+      - model: "GPT"
+        version: "6.3 Astra"
+        effort: "max"
+        tool: "Codex"
+        notes: "For maximum bug finding. Use Opus 5.5 to triage the results (practitioner test)"
+    avoid:
+      - "GPT-6.2 Sol xhigh (49/105 in practitioner 105-bug test)"
+  - id: images
+    name: "Images"
+    primary:
+      - model: "GPT Image"
+        version: "2.6 Sunburst"
+        effort: "complexity high (default)"
+        tool: "API / ChatGPT"
+        notes: "#1 Artificial Analysis (Elo 1,264), ~$211/1k images"
+    alternatives:
+      - model: "Nano Banana"
+        version: "3"
+        effort: "thinking high"
+        tool: "Gemini API / app"
+        notes: "~$34/1k images, Elo 1,212"
+      - model: "FLUX"
+        version: "3.1 Image (Fast)"
+        effort: "n/a"
+        tool: "API"
+        notes: "Budget option, $15/1k images"
+    avoid:
+      - "GPT Image 2.5 Sunburst"
+      - "Nano Banana 2.1"
+  - id: video_audio_input
+    name: "Video and audio input"
+    primary:
+      - model: "GPT"
+        version: "6.3 Astra"
+        effort: "medium"
+        tool: "ChatGPT / Codex"
+        notes: "For understanding. It has native audio input and video understanding"
+    alternatives:
+      - model: "GPT"
+        version: "6.3 Astra"
+        effort: "high"
+        tool: "Codex"
+        notes: "For editing. 'Fable better for editing' is practitioner opinion, and the reports are mixed"
+    avoid:
+      []
+  - id: computer_use
+    name: "Computer use"
+    primary:
+      - model: "GPT"
+        version: "6.1 Terra"
+        effort: "medium"
+        tool: "ChatGPT desktop (Skydive)"
+        notes: "Default effort. Skydive availability is different for each plan and region"
+    alternatives:
+      []
+    avoid:
+      []
+avoid_general:
+  - "GPT-6.3 Astra as personal assistant or long unattended work (practitioner opinion)"
+  - "GPT-6.2 Astra"
+  - "Claude Opus 5 and older Opus"
