@@ -2,6 +2,16 @@
 
 Decisions only: picks, fallbacks and avoid entries added, changed or removed, and schema changes. Newest first.
 
+## 2026-12-17: Code review split in two jobs
+
+A practitioner test (105 replanted bugs, three posts) ranks Claude Opus 5.5 last at finding bugs, and its author uses Opus 5.5 to refute the findings of other models. The old `code_review` rule covered both jobs.
+
+- `code_review` now means finding defects in a diff. Pick changed from Claude Opus 5.5 (high) to GPT-6.3 Astra (xhigh). Fallback Gemini 4 Neon (xhigh) when an OpenAI model wrote the code. Confidence goes from vendor to practitioner.
+- New rule `findings_verification`: Claude Opus 5.5 (high), fallback Claude Fable 5.2 (xhigh). This is what the old rule was backed for.
+- `code_review_budget` (GPT-6.2 Sol, xhigh) and `bug_hunt_max_recall` (GPT-6.3 Astra, max): picks unchanged, now mapped to the posts, with scores and costs.
+- The social preview shows the new `code_review` pick.
+- Watch skill: Grok must list the evidence against each current pick, and the reviewer must confront every rule with the report. The first two watch runs had these numbers and the pick was left unquestioned.
+
 ## 2026-12-17: Decision models, budget picks, effort honesty, sourcing-only watch
 
 - New rule `triage_classification`: Gemini Decision 2, fallback Jev. Decision models return probabilities, not text. Backed by Google's own claim only; the Decision Index ranking was not read.

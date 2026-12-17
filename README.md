@@ -27,8 +27,9 @@ Find your job in the `When` column and use that row.
 | Everyday coding where cost matters. | **Claude Opus 5.5** | `medium` | Claude Code | vendor |
 | Performance optimization of existing code. | **Gemini 4 Neon** | thinking `high` | API / Gemini app | practitioner |
 | Planning, architecture, breaking work down before any code. | **Claude Fable 5.2** | `high` | Claude Code | none |
-| Reviewing a diff, or triaging findings from another model. | **Claude Opus 5.5** | `high` | Claude Code | vendor |
+| Reviewing a diff to find defects. | **GPT-6.3 Astra** | `xhigh` | Codex | practitioner |
 | Reviewing a diff where cost matters. | **GPT-6.2 Sol** | `xhigh` | Codex | practitioner |
+| Checking the findings of another model: is each one a real defect or noise. | **Claude Opus 5.5** | `high` | Claude Code | practitioner |
 | You want the maximum number of bugs found and accept noise. | **GPT-6.3 Astra** | `max` | Codex | practitioner |
 | Best image quality. | **GPT Image 2.6 Sunburst** | complexity `high` | API / ChatGPT | benchmark |
 | Good image quality at about one sixth of the price. | **Nano Banana 3** | thinking `high` | API / Gemini app | benchmark |
@@ -144,27 +145,34 @@ Good. [Open an issue](https://github.com/Lx4/best-in-slop/issues/new) with a lin
 - Why: No evidence recorded.
 - Backed by: none · evidence: none mapped · checked 2026-12-17
 
-**`code_review`**: Reviewing a diff, or triaging findings from another model.
+**`code_review`**: Reviewing a diff to find defects.
 
-- Pick: Claude Opus 5.5, `high`, in Claude Code
-- Fallback: Claude Fable 5.2, `xhigh`, in Claude Code. For delicate changes.
-- Fallback: GPT-6.3 Astra, `xhigh`, in Codex. When a Claude model wrote the code (see How).
-- Why: Claude Code recommends high when verification is important or edge cases are probable. In a practitioner test with 105 bugs, practitioners trusted Opus 5.5 to triage the findings.
-- How: Have the review done by a model from a different vendor than the model that wrote the code. This is the owner's rule: no public evidence is recorded for it yet. Since Claude Code 2.1.348, `/code-review` on Opus 5.5 and Fable below max effort hides minor findings. Add `--include-nits` to show them.
-- Backed by: vendor · evidence: [claude-code-model-config](https://code.claude.com/docs/en/model-config), [claude-code-changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · checked 2026-12-17
+- Pick: GPT-6.3 Astra, `xhigh`, in Codex
+- Fallback: Gemini 4 Neon, thinking `xhigh`, in API / Gemini app. When an OpenAI model wrote the code (see How).
+- Why: On a practitioner test (2 repos, 105 replanted bugs, find and fix), GPT-6.3 Astra at xhigh scored 63.3 for $23.27. Gemini 4 Neon at xhigh scored 60.4 for $34.13, Claude Fable 5.2 at max 58 for $139.65 and Claude Opus 5.5 at max 41.7 for $58.53. One practitioner, one test.
+- How: Have the review done by a model from a different vendor than the model that wrote the code. This is the owner's rule: no public evidence is recorded for it yet. Have the findings checked before you act on them (see findings_verification).
+- Backed by: practitioner · evidence: [x-huryn-1](https://x.com/PawelHuryn/status/2131505229463961958), [x-huryn-3](https://x.com/PawelHuryn/status/2132501380984086887) · checked 2026-12-17
 
 **`code_review_budget`**: Reviewing a diff where cost matters.
 
 - Pick: GPT-6.2 Sol, `xhigh`, in Codex
-- Why: In a practitioner test with 105 bugs, GPT-6.2 Sol at xhigh found 49, equal to Claude Fable 5.2 at xhigh. No price comparison for review work is recorded.
-- Backed by: practitioner · evidence: none mapped · checked 2026-12-17
+- Why: On the same practitioner test, GPT-6.2 Sol at xhigh scored 49 for $3.89. Claude Fable 5.2 at xhigh also scored 49, for $61.01. GPT-6.3 Astra at max scored 64.7 for $27.16.
+- Backed by: practitioner · evidence: [x-huryn-3](https://x.com/PawelHuryn/status/2132501380984086887) · checked 2026-12-17
+
+**`findings_verification`**: Checking the findings of another model: is each one a real defect or noise.
+
+- Pick: Claude Opus 5.5, `high`, in Claude Code
+- Fallback: Claude Fable 5.2, `xhigh`, in Claude Code. For delicate changes.
+- Why: This is judgment on code, not bulk sorting: do not use a cheap model for it. The practitioner who ran the 105-bug test uses Opus 5.5 to refute the findings of GPT-6.3 Astra, GPT-6.2 Sol and Gemini 4 Neon, and trusts it most for this. Claude Code recommends high when verification is important or edge cases are probable.
+- How: Since Claude Code 2.1.348, `/code-review` on Opus 5.5 and Fable below max effort hides minor findings. Add `--include-nits` to show them.
+- Backed by: practitioner · evidence: [x-huryn-2](https://x.com/PawelHuryn/status/2132477426252784012), [claude-code-model-config](https://code.claude.com/docs/en/model-config), [claude-code-changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md) · checked 2026-12-17
 
 **`bug_hunt_max_recall`**: You want the maximum number of bugs found and accept noise.
 
 - Pick: GPT-6.3 Astra, `max`, in Codex
-- Why: In a practitioner test with 105 bugs, it found the most bugs, but many of its additional findings were noise.
-- How: Use it only when Claude Opus 5.5 triages the results (see code_review).
-- Backed by: practitioner · evidence: none mapped · checked 2026-12-17
+- Why: On the practitioner test with 105 replanted bugs, it had the best score: 64.7 for $27.16, against 63.3 for $23.27 at xhigh. The same practitioner reports that most of what it reports beyond the planted bugs is noise.
+- How: Use it only when Claude Opus 5.5 checks the results (see findings_verification).
+- Backed by: practitioner · evidence: [x-huryn-1](https://x.com/PawelHuryn/status/2131505229463961958), [x-huryn-2](https://x.com/PawelHuryn/status/2132477426252784012) · checked 2026-12-17
 
 ### Images
 
@@ -248,12 +256,14 @@ Good. [Open an issue](https://github.com/Lx4/best-in-slop/issues/new) with a lin
 
 Known gaps in this stack. Do not read a missing pick as a recommendation.
 
-- Practitioner claims are not mapped to a specific post yet. The six X posts under `sources` (type practitioner) back them as a pool; map each to the rules it supports.
+- Practitioner claims of web_ui_design_system, code_implementation, code_perf_optimization and one avoid entry are not mapped to a specific post yet.
 - planning has no evidence at all.
 - Personal assistant: GPT-6.3 Astra is reported as poor, but there is no positive pick.
 - No pick yet for: writing, research.
 - computer_use has a single candidate and no comparison with other vendors.
-- code_review_budget rests on one unmapped practitioner test (GPT-6.2 Sol at xhigh: 49/105, equal to Claude Fable 5.2 at xhigh). Find the post, and a price per review.
+- The four review rules rest on one practitioner and one test (105 replanted bugs). The numbers were read in the post text; the attached images were not read. What the score counts is not stated.
+- DeepSeek V4.1 Flash 1214 at max scored 49 for $3.25 on the same test, level with GPT-6.2 Sol at xhigh. It is not in `models` yet: candidate for code_review_budget.
+- code_review fallback: Gemini 4 Neon is picked on its public score. One private test reports it as weak on review.
 - api_id is null for several models (Gemini 4 Neon/Carbon, GPT-6.1 Terra, GPT-6.2 Sol, GPT Image, FLUX). Fill from vendor docs.
 - Default effort of GPT-6.3 Astra is not recorded.
 - web_ui and code_long_unattended pick an effort below the one their benchmark score was measured at (see `evidence_effort`). No public score exists at the picked effort.
@@ -270,7 +280,7 @@ Known gaps in this stack. Do not read a missing pick as a recommendation.
 - **benchmark**: [arena-webdev](https://arena.ai/leaderboard/code/webdev), [arena-agent](https://arena.ai/leaderboard/agent), [aa-models](https://artificialanalysis.ai/leaderboards/models), [aa-image](https://artificialanalysis.ai/image/leaderboard/text-to-image), [aa-decision](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index)
 - **vendor**: [openai-astra-63-intro](https://openai.com/index/introducing-gpt-6-3-astra), [openai-astra-63-model](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [openai-luna-model](https://developers.openai.com/api/docs/models/gpt-6-luna), [openai-astra-62-model](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [openai-models](https://developers.openai.com/api/docs/models), [openai-reasoning](https://developers.openai.com/api/docs/guides/reasoning), [openai-latest-model](https://developers.openai.com/api/docs/guides/latest-model), [openai-codex-models](https://developers.openai.com/codex/models), [openai-codex-changelog](https://developers.openai.com/codex/changelog), [openai-image-guide](https://developers.openai.com/api/docs/guides/image-generation), [openai-chatgpt-model-choice](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt), [anthropic-fable-52](https://platform.claude.com/docs/en/models/fable-5-2/overview), [anthropic-opus-55](https://platform.claude.com/docs/en/models/opus-5-5/overview), [anthropic-haiku-55](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [anthropic-haiku-55-prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5), [anthropic-pricing](https://platform.claude.com/docs/en/about-claude/pricing), [anthropic-effort](https://platform.claude.com/docs/en/build-with-claude/effort), [claude-code-model-config](https://code.claude.com/docs/en/model-config), [claude-code-changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [google-thinking](https://ai.google.dev/gemini-api/docs/thinking), [google-models](https://ai.google.dev/gemini-api/docs/models), [google-decision-2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/), [google-nano-banana-3](https://aistudio.google.com/docs/models/gemini-nano-banana-3), [bfl-flux-31](https://bfl.ai/blog/flux-3-1)
 - **press**: [ppc-skydive](https://ppc.land/openais-skydive-lets-chatgpt-drive-a-mac-but-pro-users-in-europe-wait/)
-- **practitioner**: [x-huryn-1](https://x.com/PawelHuryn/status/2131505229463961958), [x-huryn-2](https://x.com/PawelHuryn/status/2132477426252784012), [x-shumer](https://x.com/mattshumer_/status/2131543156097167558), [x-theo](https://x.com/theo/status/2132289660064067836), [x-myers](https://x.com/jonmyers/status/2132349163451118019), [x-mehul](https://x.com/mehulmpt/status/2131685789834850565)
+- **practitioner**: [x-huryn-1](https://x.com/PawelHuryn/status/2131505229463961958), [x-huryn-3](https://x.com/PawelHuryn/status/2132501380984086887), [x-huryn-2](https://x.com/PawelHuryn/status/2132477426252784012), [x-shumer](https://x.com/mattshumer_/status/2131543156097167558), [x-theo](https://x.com/theo/status/2132289660064067836), [x-myers](https://x.com/jonmyers/status/2132349163451118019), [x-mehul](https://x.com/mehulmpt/status/2131685789834850565)
 
 ## Maintaining this
 
