@@ -1,151 +1,406 @@
-version: 1
-last_updated: "2026-12-17"
-use_cases:
-  - id: artifacts_web_ui
-    name: "Artifacts, web, UI"
-    primary:
-      - model: "GPT"
-        version: "6.3 Astra"
-        effort: "high"
-        tool: "Codex / ChatGPT"
-        notes: "#1 Arena WebDev (1,949)"
-    alternatives:
-      - model: "Claude"
-        version: "Opus 5.5"
-        effort: "high"
-        tool: "Claude Code"
-        notes: "Use when the result must follow a design system (practitioner opinion)"
-      - model: "Claude"
-        version: "Fable 5.2"
-        effort: "high"
-        tool: "Claude Code"
-        notes: "Use when the result must follow a design system (practitioner opinion)"
-      - model: "Gemini"
-        version: "4 Neon"
-        effort: "xhigh"
-        tool: "API / Gemini app"
-        notes: "Cheaper: $2.44/task on WebDev"
-    avoid:
-      - "GPT-6.2 Astra"
-  - id: dev_agents
-    name: "Dev with agents"
-    primary:
-      - model: "Claude"
-        version: "Opus 5.5"
-        effort: "high"
-        tool: "Claude Code"
-        notes: "For code execution / implementation. It avoids the tendency of Astra to overengineer (practitioner opinion)"
-    alternatives:
-      - model: "Claude"
-        version: "Fable 5.2"
-        effort: "xhigh"
-        tool: "Claude Code"
-        notes: "For long unattended runs. #1 on Agent Arena (1,433). Claude Code sets Fable 5.2 to medium by default. Set the effort manually"
-      - model: "GPT"
-        version: "6.3 Astra"
-        effort: "medium"
-        tool: "Codex"
-        notes: "Only for small tasks that are easy to verify. It tends to overengineer (practitioner opinion)"
-      - model: "Claude"
-        version: "Opus 5.5"
-        effort: "medium"
-        tool: "Claude Code"
-        notes: "Cheaper default"
-      - model: "Gemini"
-        version: "4 Neon"
-        effort: "high"
-        tool: "API / Gemini app"
-        notes: "For performance optimization (practitioner opinion). high is the default"
-    avoid:
-      - "GPT-6.3 Astra for long unattended work (practitioner opinion)"
-      - "GPT-6.2 Astra"
-  - id: planning_architecture
-    name: "Planning and architecture"
-    primary:
-      - model: "Claude"
-        version: "Fable 5.2"
-        effort: "high"
-        tool: "Claude Code"
-    alternatives:
-      - model: "Claude"
-        version: "Opus 5.5"
-        effort: "high"
-        tool: "Claude Code"
-        notes: "For example, to orchestrate GPT-6.3 Astra workers (practitioner opinion)"
-    avoid:
-      - "GPT-6.2 Astra"
-  - id: code_review
-    name: "Code review and bug hunting"
-    primary:
-      - model: "Claude"
-        version: "Opus 5.5"
-        effort: "high"
-        tool: "Claude Code"
-        notes: "Practitioners trust it to triage findings"
-    alternatives:
-      - model: "Claude"
-        version: "Fable 5.2"
-        effort: "xhigh"
-        tool: "Claude Code"
-        notes: "For delicate changes"
-      - model: "GPT"
-        version: "6.3 Astra"
-        effort: "max"
-        tool: "Codex"
-        notes: "For maximum bug finding. Use Opus 5.5 to triage the results (practitioner test)"
-    avoid:
-      - "GPT-6.2 Sol xhigh (49/105 in practitioner 105-bug test)"
-  - id: images
-    name: "Images"
-    primary:
-      - model: "GPT Image"
-        version: "2.6 Sunburst"
-        effort: "complexity high (default)"
-        tool: "API / ChatGPT"
-        notes: "#1 Artificial Analysis (Elo 1,264), ~$211/1k images"
-    alternatives:
-      - model: "Nano Banana"
-        version: "3"
-        effort: "thinking high"
-        tool: "Gemini API / app"
-        notes: "~$34/1k images, Elo 1,212"
-      - model: "FLUX"
-        version: "3.1 Image (Fast)"
-        effort: "n/a"
-        tool: "API"
-        notes: "Budget option, $15/1k images"
-    avoid:
-      - "GPT Image 2.5 Sunburst"
-      - "Nano Banana 2.1"
-  - id: video_audio_input
-    name: "Video and audio input"
-    primary:
-      - model: "GPT"
-        version: "6.3 Astra"
-        effort: "medium"
-        tool: "ChatGPT / Codex"
-        notes: "For understanding. It has native audio input and video understanding"
-    alternatives:
-      - model: "GPT"
-        version: "6.3 Astra"
-        effort: "high"
-        tool: "Codex"
-        notes: "For editing. 'Fable better for editing' is practitioner opinion, and the reports are mixed"
-    avoid:
-      []
-  - id: computer_use
-    name: "Computer use"
-    primary:
-      - model: "GPT"
-        version: "6.1 Terra"
-        effort: "medium"
-        tool: "ChatGPT desktop (Skydive)"
-        notes: "Default effort. Skydive availability is different for each plan and region"
-    alternatives:
-      []
-    avoid:
-      []
-avoid_general:
-  - "GPT-6.3 Astra as personal assistant or long unattended work (practitioner opinion)"
-  - "GPT-6.2 Astra"
-  - "Claude Opus 5 and older Opus"
+# Best in Slop: the single source of truth.
+# README.md is generated from this file. Edit here, then run: python3 scripts/render.py
+# Schema and rules: AGENTS.md. Weekly update procedure: UPDATE.md.
+
+schema: 2
+updated: "2026-12-17"
+scope: >-
+  One opinionated stack: the best pick for each job, with a budget pick where one exists.
+  Each pick is an exact model, version and reasoning effort, because sibling versions
+  (for example GPT-6.2 Astra and GPT-6.3 Astra) perform very differently.
+
+# What backs a pick, strongest first. A rule carries the strongest type that applies.
+confidence_levels:
+  benchmark: "Public leaderboard or reproducible test."
+  vendor: "Vendor documentation or vendor claim."
+  press: "Third-party article."
+  practitioner: "Isolated practitioner posts on X. Not a benchmark."
+  none: "No evidence recorded yet. Treat as a guess."
+
+surfaces:
+  claude-code: "Claude Code"
+  codex: "Codex"
+  chatgpt: "ChatGPT"
+  skydive: "ChatGPT desktop (Skydive)"
+  api: "API"
+  gemini-app: "Gemini app"
+
+# api_id is null when the exact identifier was not verified. Do not guess it.
+models:
+  claude-fable-5-2:
+    name: "Claude Fable 5.2"
+    vendor: Anthropic
+    api_id: "claude-fable-5-2"
+    effort_param: effort
+    efforts: [low, medium, high, xhigh, max]
+    default_effort: "high (API); medium (Claude Code)"
+  claude-opus-5-5:
+    name: "Claude Opus 5.5"
+    vendor: Anthropic
+    api_id: "claude-opus-5-5"
+    effort_param: effort
+    efforts: [low, medium, high, xhigh, max]
+    default_effort: "medium"
+  claude-opus-5:
+    name: "Claude Opus 5"
+    vendor: Anthropic
+    api_id: null
+    effort_param: effort
+    efforts: null
+    default_effort: null
+  gpt-6-3-astra:
+    name: "GPT-6.3 Astra"
+    vendor: OpenAI
+    api_id: "gpt-6.3-astra"
+    effort_param: effort
+    efforts: [low, medium, high, xhigh, max]
+    default_effort: null
+    note: "Also has a Persistent mode."
+  gpt-6-2-astra:
+    name: "GPT-6.2 Astra"
+    vendor: OpenAI
+    api_id: "gpt-6.2-astra"
+    effort_param: effort
+    efforts: null
+    default_effort: null
+    note: "Rejects effort `none`. Full level list not recorded."
+  gpt-6-2-sol:
+    name: "GPT-6.2 Sol"
+    vendor: OpenAI
+    api_id: null
+    effort_param: effort
+    efforts: [low, medium, high, xhigh, max]
+    default_effort: null
+    note: "Rejects effort `none`."
+  gpt-6-1-terra:
+    name: "GPT-6.1 Terra"
+    vendor: OpenAI
+    api_id: null
+    effort_param: effort
+    efforts: [none, low, medium, high, xhigh, max]
+    default_effort: "medium"
+  gemini-4-neon:
+    name: "Gemini 4 Neon"
+    vendor: Google
+    api_id: null
+    effort_param: thinking
+    efforts: [low, medium, high, xhigh]
+    default_effort: "high"
+  gemini-4-carbon:
+    name: "Gemini 4 Carbon"
+    vendor: Google
+    api_id: null
+    effort_param: thinking
+    efforts: [low, medium, high]
+    default_effort: "medium"
+  gpt-image-2-6-sunburst:
+    name: "GPT Image 2.6 Sunburst"
+    vendor: OpenAI
+    api_id: null
+    effort_param: complexity
+    efforts: [low, medium, high]
+    default_effort: "high"
+  gpt-image-2-5-sunburst:
+    name: "GPT Image 2.5 Sunburst"
+    vendor: OpenAI
+    api_id: null
+    effort_param: complexity
+    efforts: null
+    default_effort: null
+  nano-banana-3:
+    name: "Nano Banana 3"
+    vendor: Google
+    api_id: "gemini-nano-banana-3"
+    effort_param: thinking
+    efforts: [minimal, medium, high]
+    default_effort: "medium"
+  nano-banana-2-1:
+    name: "Nano Banana 2.1"
+    vendor: Google
+    api_id: null
+    effort_param: thinking
+    efforts: null
+    default_effort: null
+  flux-3-1-image-fast:
+    name: "FLUX 3.1 Image (Fast)"
+    vendor: Black Forest Labs
+    api_id: null
+    effort_param: null
+    efforts: null
+    default_effort: null
+
+effort_notes:
+  - "ChatGPT and Codex UI labels: Light (= low), Medium, High, Extra High (= xhigh), Max, and Ultra (parallel subagents)."
+  - "In ChatGPT Pro, the \"Pro\" position of the slider equals Ultra."
+  - "In Claude Code, select the level with `/effort`. Ultracode is a Claude Code setting, not an effort level."
+
+# One rule per job. `when` is the decision condition; `pick` is the answer.
+rules:
+  # ---- Web, UI, artifacts ----
+  - job: web_ui
+    group: "Web, UI, artifacts"
+    when: "New site, UI or artifact with no existing design system to follow."
+    pick: { model: gpt-6-3-astra, effort: high, via: [codex, chatgpt] }
+    why: >-
+      #1 on Arena WebDev (1,949). OpenAI reports that reviewers preferred its sites
+      to GPT-6.2 Astra in nearly 4 of 5 comparisons.
+    confidence: benchmark
+    evidence: [arena-webdev, openai-astra-63-intro]
+    checked: "2026-12-17"
+
+  - job: web_ui_design_system
+    group: "Web, UI, artifacts"
+    when: "The result must follow an existing design system."
+    pick: { model: claude-opus-5-5, effort: high, via: [claude-code] }
+    fallbacks:
+      - { model: claude-fable-5-2, effort: high, via: [claude-code] }
+    why: "Practitioners report that GPT-6.3 Astra does not follow an existing design system."
+    confidence: practitioner
+    evidence: []
+    checked: "2026-12-17"
+
+  - job: web_ui_budget
+    group: "Web, UI, artifacts"
+    when: "Web or UI work where cost per task matters."
+    pick: { model: gemini-4-neon, effort: xhigh, via: [api, gemini-app] }
+    why: "$2.44 per task on Arena WebDev."
+    confidence: benchmark
+    evidence: [arena-webdev]
+    checked: "2026-12-17"
+
+  # ---- Coding with agents ----
+  - job: code_implementation
+    group: "Coding with agents"
+    when: "Implementing a feature or change, with you in the loop."
+    pick: { model: claude-opus-5-5, effort: high, via: [claude-code] }
+    why: >-
+      Strong implementation model. It avoids the overengineering that practitioners
+      report for GPT-6.3 Astra when it writes code (also seen in practitioner bug audits).
+    confidence: practitioner
+    evidence: []
+    checked: "2026-12-17"
+
+  - job: code_long_unattended
+    group: "Coding with agents"
+    when: "Long agent run with nobody watching."
+    pick: { model: claude-fable-5-2, effort: xhigh, via: [claude-code] }
+    why: "#1 on Agent Arena (1,433)."
+    how: "Claude Code sets Fable 5.2 to medium by default. Enter `/model fable`, then `/effort xhigh`."
+    confidence: benchmark
+    evidence: [arena-agent, claude-code-model-config]
+    checked: "2026-12-17"
+
+  - job: code_small_verifiable
+    group: "Coding with agents"
+    when: "Small task whose result is easy to verify."
+    pick: { model: gpt-6-3-astra, effort: medium, via: [codex] }
+    why: "Fast and cheap: 1,270 on Agent Arena at $0.80 per task."
+    how: "It tends to overengineer. Keep the scope small and review the diff."
+    confidence: benchmark
+    evidence: [arena-agent]
+    checked: "2026-12-17"
+
+  - job: code_default_budget
+    group: "Coding with agents"
+    when: "Everyday coding where cost matters."
+    pick: { model: claude-opus-5-5, effort: medium, via: [claude-code] }
+    why: >-
+      This is the Claude Code default. Anthropic reports that Opus 5.5 at medium
+      equals or exceeds Opus 5 at high on coding.
+    confidence: vendor
+    evidence: [anthropic-opus-55, claude-code-model-config]
+    checked: "2026-12-17"
+
+  - job: code_perf_optimization
+    group: "Coding with agents"
+    when: "Performance optimization of existing code."
+    pick: { model: gemini-4-neon, effort: high, via: [api, gemini-app] }
+    why: "Practitioner reports only. `high` is the default thinking level."
+    confidence: practitioner
+    evidence: []
+    checked: "2026-12-17"
+
+  # ---- Planning and review ----
+  - job: planning
+    group: "Planning and review"
+    when: "Planning, architecture, breaking work down before any code."
+    pick: { model: claude-fable-5-2, effort: high, via: [claude-code] }
+    fallbacks:
+      - model: claude-opus-5-5
+        effort: high
+        via: [claude-code]
+        note: "For example to orchestrate GPT-6.3 Astra workers (practitioner opinion)."
+    why: "No evidence recorded."
+    confidence: none
+    evidence: []
+    checked: "2026-12-17"
+
+  - job: code_review
+    group: "Planning and review"
+    when: "Reviewing a diff, or triaging findings from another model."
+    pick: { model: claude-opus-5-5, effort: high, via: [claude-code] }
+    fallbacks:
+      - model: claude-fable-5-2
+        effort: xhigh
+        via: [claude-code]
+        note: "For delicate changes."
+    why: >-
+      Claude Code recommends high when verification is important or edge cases are probable.
+      In a practitioner test with 105 bugs, practitioners trusted Opus 5.5 to triage the findings.
+    how: >-
+      Since Claude Code 2.1.348, `/code-review` on Opus 5.5 and Fable below max effort
+      hides minor findings. Add `--include-nits` to show them.
+    confidence: vendor
+    evidence: [claude-code-model-config, claude-code-changelog]
+    checked: "2026-12-17"
+
+  - job: bug_hunt_max_recall
+    group: "Planning and review"
+    when: "You want the maximum number of bugs found and accept noise."
+    pick: { model: gpt-6-3-astra, effort: max, via: [codex] }
+    why: >-
+      In a practitioner test with 105 bugs, it found the most bugs,
+      but many of its additional findings were noise.
+    how: "Use it only when Claude Opus 5.5 triages the results (see code_review)."
+    confidence: practitioner
+    evidence: []
+    checked: "2026-12-17"
+
+  # ---- Images ----
+  - job: image_best
+    group: "Images"
+    when: "Best image quality."
+    pick: { model: gpt-image-2-6-sunburst, effort: high, via: [api, chatgpt] }
+    why: "#1 on the Artificial Analysis image leaderboard (Elo 1,264). About $211 per 1k images. `high` is the default complexity."
+    confidence: benchmark
+    evidence: [aa-image, openai-image-guide]
+    checked: "2026-12-17"
+
+  - job: image_mid
+    group: "Images"
+    when: "Good image quality at about one sixth of the price."
+    pick: { model: nano-banana-3, effort: high, via: [api, gemini-app] }
+    why: "Elo 1,212, about $34 per 1k images."
+    confidence: benchmark
+    evidence: [aa-image, google-nano-banana-3]
+    checked: "2026-12-17"
+
+  - job: image_budget
+    group: "Images"
+    when: "Cheapest acceptable images, high volume."
+    pick: { model: flux-3-1-image-fast, effort: null, via: [api] }
+    why: "$15 per 1k images."
+    confidence: vendor
+    evidence: [bfl-flux-31]
+    checked: "2026-12-17"
+
+  # ---- Video, audio, computer use ----
+  - job: video_audio_understanding
+    group: "Video, audio, computer use"
+    when: "Understanding video or audio input."
+    pick: { model: gpt-6-3-astra, effort: medium, via: [chatgpt, codex] }
+    why: "It has native audio input and video understanding."
+    confidence: vendor
+    evidence: [openai-astra-63-model]
+    checked: "2026-12-17"
+
+  - job: video_editing
+    group: "Video, audio, computer use"
+    when: "Creating or editing videos and animations."
+    pick: { model: gpt-6-3-astra, effort: high, via: [codex] }
+    why: >-
+      OpenAI states: "substantially better at creating and editing videos and animations".
+      The claim that Fable is better for editing is practitioner opinion, and the reports are mixed.
+    confidence: vendor
+    evidence: [openai-astra-63-intro]
+    checked: "2026-12-17"
+
+  - job: computer_use
+    group: "Video, audio, computer use"
+    when: "Driving a desktop in real time."
+    pick: { model: gpt-6-1-terra, effort: medium, via: [skydive] }
+    why: >-
+      It powers Skydive, the real-time computer use feature from OpenAI. `medium` is the default.
+      Availability differs by plan and region. No comparison with other vendors recorded.
+    confidence: press
+    evidence: [ppc-skydive]
+    checked: "2026-12-17"
+
+# Models not to use. `for` is "all" or a list of job ids.
+avoid:
+  - model: gpt-6-2-astra
+    for: all
+    why: >-
+      Lower scores than GPT-6.3 Astra on Arena WebDev (1,776, 4th) and Agent Arena.
+      No native audio or video, no Persistent mode.
+    confidence: benchmark
+    evidence: [arena-webdev, arena-agent, openai-astra-62-model]
+  - model: claude-opus-5
+    for: all
+    why: "Opus 5 and older Opus are less capable and more expensive than Opus 5.5."
+    confidence: vendor
+    evidence: [anthropic-opus-55]
+  - model: gpt-6-3-astra
+    for: [code_long_unattended]
+    why: "It often needs supervision. Also reported as a poor personal assistant."
+    confidence: practitioner
+    evidence: []
+  - model: gpt-image-2-5-sunburst
+    for: [image_best, image_mid, image_budget]
+    why: "Replaced by GPT Image 2.6 Sunburst."
+    confidence: vendor
+    evidence: [openai-image-guide]
+  - model: nano-banana-2-1
+    for: [image_best, image_mid, image_budget]
+    why: "Replaced by Nano Banana 3."
+    confidence: vendor
+    evidence: [google-nano-banana-3]
+
+# Known gaps. Close one by adding or fixing a rule, then delete the entry.
+open_questions:
+  - "Practitioner claims are not mapped to a specific post yet. The six X posts under `sources` (type practitioner) back them as a pool; map each to the rules it supports."
+  - "planning has no evidence at all."
+  - "Personal assistant: GPT-6.3 Astra is reported as poor, but there is no positive pick."
+  - "No pick yet for: writing, research, cheap model for subagents or bulk work."
+  - "computer_use has a single candidate and no comparison with other vendors."
+  - "The 105-bug practitioner test scored GPT-6.2 Sol (xhigh) at 49/105, equal to Claude Fable 5.2 (xhigh). v1 listed Sol as avoid while recommending Fable xhigh as review fallback. Unresolved, so Sol is not in `avoid`."
+  - "api_id is null for several models (Gemini 4 Neon/Carbon, GPT-6.1 Terra, GPT-6.2 Sol, GPT Image, FLUX). Fill from vendor docs."
+  - "Default effort of GPT-6.3 Astra is not recorded."
+
+sources:
+  # benchmarks
+  arena-webdev: { type: benchmark, url: "https://arena.ai/leaderboard/code/webdev" }
+  arena-agent: { type: benchmark, url: "https://arena.ai/leaderboard/agent" }
+  aa-models: { type: benchmark, url: "https://artificialanalysis.ai/leaderboards/models" }
+  aa-image: { type: benchmark, url: "https://artificialanalysis.ai/image/leaderboard/text-to-image" }
+  # vendor: OpenAI
+  openai-astra-63-intro: { type: vendor, url: "https://openai.com/index/introducing-gpt-6-3-astra" }
+  openai-astra-63-model: { type: vendor, url: "https://developers.openai.com/api/docs/models/gpt-6.3-astra" }
+  openai-astra-62-model: { type: vendor, url: "https://developers.openai.com/api/docs/models/gpt-6.2-astra" }
+  openai-models: { type: vendor, url: "https://developers.openai.com/api/docs/models" }
+  openai-reasoning: { type: vendor, url: "https://developers.openai.com/api/docs/guides/reasoning" }
+  openai-latest-model: { type: vendor, url: "https://developers.openai.com/api/docs/guides/latest-model" }
+  openai-codex-models: { type: vendor, url: "https://developers.openai.com/codex/models" }
+  openai-codex-changelog: { type: vendor, url: "https://developers.openai.com/codex/changelog" }
+  openai-image-guide: { type: vendor, url: "https://developers.openai.com/api/docs/guides/image-generation" }
+  openai-chatgpt-model-choice: { type: vendor, url: "https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt" }
+  # vendor: Anthropic
+  anthropic-fable-52: { type: vendor, url: "https://platform.claude.com/docs/en/models/fable-5-2/overview" }
+  anthropic-opus-55: { type: vendor, url: "https://platform.claude.com/docs/en/models/opus-5-5/overview" }
+  anthropic-effort: { type: vendor, url: "https://platform.claude.com/docs/en/build-with-claude/effort" }
+  claude-code-model-config: { type: vendor, url: "https://code.claude.com/docs/en/model-config" }
+  claude-code-changelog: { type: vendor, url: "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md" }
+  # vendor: Google, BFL
+  google-thinking: { type: vendor, url: "https://ai.google.dev/gemini-api/docs/thinking" }
+  google-models: { type: vendor, url: "https://ai.google.dev/gemini-api/docs/models" }
+  google-nano-banana-3: { type: vendor, url: "https://aistudio.google.com/docs/models/gemini-nano-banana-3" }
+  bfl-flux-31: { type: vendor, url: "https://bfl.ai/blog/flux-3-1" }
+  # press
+  ppc-skydive: { type: press, url: "https://ppc.land/openais-skydive-lets-chatgpt-drive-a-mac-but-pro-users-in-europe-wait/" }
+  # practitioner posts (not mapped to rules yet, see open_questions)
+  x-huryn-1: { type: practitioner, url: "https://x.com/PawelHuryn/status/2131505229463961958" }
+  x-huryn-2: { type: practitioner, url: "https://x.com/PawelHuryn/status/2132477426252784012" }
+  x-shumer: { type: practitioner, url: "https://x.com/mattshumer_/status/2131543156097167558" }
+  x-theo: { type: practitioner, url: "https://x.com/theo/status/2132289660064067836" }
+  x-myers: { type: practitioner, url: "https://x.com/jonmyers/status/2132349163451118019" }
+  x-mehul: { type: practitioner, url: "https://x.com/mehulmpt/status/2131685789834850565" }

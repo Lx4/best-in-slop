@@ -1,0 +1,65 @@
+# Rules for agents working on this repo
+
+This repo answers one question: which AI model, exact version and reasoning effort to use for a given job.
+
+## To answer a question with it
+
+Read `stack.yaml`. Find the rule whose `when` matches the job and return its `pick` (model, effort, surface), with its `confidence`. Check `avoid` and `open_questions` before you answer: a job with no rule has no recommendation, so say that instead of extrapolating from a neighbouring rule.
+
+## Files
+
+| File | Role | Edit by hand? |
+| --- | --- | --- |
+| `stack.yaml` | Single source of truth: models, rules, avoid list, open questions, sources | Yes |
+| `README.md` | Human view, generated from `stack.yaml` | **No** |
+| `scripts/render.py` | Validates `stack.yaml` and generates `README.md` | Only to change the layout or schema |
+| `CHANGELOG.md` | Decision history | Yes |
+| `UPDATE.md` | Weekly update procedure | Yes |
+
+After any change to `stack.yaml`:
+
+```
+python3 scripts/render.py          # validates, rewrites README.md
+python3 scripts/render.py --check  # what CI runs
+```
+
+Commit `stack.yaml` and `README.md` together. Requires PyYAML.
+
+## Schema of a rule
+
+```yaml
+- job: code_long_unattended        # unique id, snake_case, stable (other files reference it)
+  group: "Coding with agents"      # README section; keep rules of one group together
+  when: "Long agent run with nobody watching."   # the decision condition, one sentence
+  pick: { model: claude-fable-5-2, effort: xhigh, via: [claude-code] }
+  fallbacks:                       # optional
+    - { model: ..., effort: ..., via: [...], note: "when to prefer it" }
+  why: "#1 on Agent Arena (1,433)."              # the evidence, in words
+  how: "..."                       # optional: settings or usage needed to get the result
+  confidence: benchmark            # strongest type that backs the pick
+  evidence: [arena-agent]          # ids from `sources`
+  checked: "2026-12-17"            # last date someone verified `why` against `evidence`
+```
+
+- `model` is a key of `models`, `via` entries are keys of `surfaces`, `evidence` entries are keys of `sources`. The script rejects unknown references.
+- `effort` must be one of the model's `efforts`, or `null` for a model with no effort setting.
+- One job per rule. If a pick depends on a condition ("when it must follow a design system"), that condition is a separate rule with its own `when`, not a fallback.
+- A fallback is the second choice for the *same* job.
+
+## Confidence
+
+`benchmark` > `vendor` > `press` > `practitioner` > `none`. Use the strongest type that really backs the pick.
+
+- `benchmark`, `vendor` and `press` require at least one `evidence` id.
+- `practitioner` means isolated posts on X. Never upgrade it because several posts agree.
+- `none` is allowed and honest. It is better than an invented justification.
+
+## Hard rules
+
+- Do not state a score, price, rank, default or model id that you did not read in a source during this session. If you cannot verify it, leave the old value and do not move `checked`.
+- `api_id: null` means not verified. Do not guess identifiers from the display name.
+- Scores and prices live only in `why`. Refresh them when you re-check a rule; do not log score changes in `CHANGELOG.md` unless the pick changes.
+- `CHANGELOG.md` records decisions: a pick, fallback or avoid entry added, changed or removed, and schema changes. One dated entry per update, newest first.
+- When a model is superseded, add it to `avoid` with the reason. Do not delete it from `models` while a rule or avoid entry references it.
+- If something is unknown or contradictory, add it to `open_questions` instead of smoothing it over.
+- Write plain English: short sentences, one fact per sentence, no marketing words.
