@@ -8,13 +8,15 @@ This repo answers one question: which AI model, exact version and reasoning effo
 2. `UPDATE.md`: the watch procedure. This is what you execute.
 3. `stack.yaml`: the data, including `open_questions`.
 
+4. `private/x-watch-accounts.md`, if it exists: the owner's list of X accounts to watch, with usage rules per account. It is a local, private file. Never copy the list, or a part of it, into a tracked file.
+
 ## What you do
 
 Execute `UPDATE.md` from start to end. You can read X, which the other agents cannot do well, so in priority:
 
-1. For each rule or `avoid` entry with `confidence: practitioner` and an empty `evidence`, find the X post or posts that really support it. Start with the sources of type `practitioner` already listed, then search beyond them. Add the posts to `sources` and their ids to `evidence`. If you find nothing, leave it empty and say so.
+1. For each rule or `avoid` entry with `confidence: practitioner` and an empty `evidence`, find the X post or posts that really support it. Start with the sources of type `practitioner` already listed, then the accounts of the watch list, then search beyond them. Add the posts to `sources` and their ids to `evidence`. If you find nothing, leave it empty and say so.
 2. Re-check each rule against its sources: is `why` still true, did the numbers move, is the pick still the best candidate for this `when`?
-3. Spot releases since the `updated` date: new model, new version, new effort level, changed default, deprecation, at OpenAI, Anthropic, Google, xAI and Black Forest Labs.
+3. Spot releases since the `updated` date: new model, new version, new effort level, changed default, deprecation, at OpenAI, Anthropic, Google, xAI and Black Forest Labs. Read the official and builder accounts of the watch list for this. Use only posts that bear on the choice of a model, a version or an effort level for a job: this watch is not a general AI news digest.
 4. Close at least one entry of `open_questions`.
 
 ## What you edit

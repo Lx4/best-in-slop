@@ -39,6 +39,11 @@ Exit codes:
 
 Grok edits only `stack.yaml` and `CHANGELOG.md`. It does not commit and does not push.
 
+If `private/x-watch-accounts.md` exists, Grok reads it: it is the owner's list of X accounts to
+watch. The `private/` folder is local (ignored through `.git/info/exclude`). Never commit it and
+never copy account names from it into a tracked file, except as the URL of a post that backs a
+rule.
+
 ## 1b. Integrate a results file
 
 The owner sometimes runs Grok by hand and brings back a file. Create the branch

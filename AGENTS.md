@@ -64,5 +64,6 @@ Commit `stack.yaml` and `README.md` together. Requires PyYAML.
 - When a model is superseded, add it to `avoid` with the reason. Do not delete it from `models` while a rule or avoid entry references it.
 - If something is unknown or contradictory, add it to `open_questions` instead of smoothing it over.
 - Write plain English: short sentences, one fact per sentence, no marketing words.
+- `private/` is a local folder for the owner's working files. It is not in the repo. Never commit it.
 - No em dashes, anywhere. Use a colon, a comma or a new sentence. `scripts/render.py` rejects them.
 - `assets/` holds the logo, the README banner and the social preview. They are static and not generated. `social-preview.svg` shows four picks (`web_ui`, `code_long_unattended`, `code_review`, `computer_use`): if one of them changes, edit the SVG, export it again to `social-preview.png` (1280x640) and upload the PNG in the repo settings.
