@@ -15,6 +15,7 @@ Read `stack.yaml`. Find the rule whose `when` matches the job and return its `pi
 | `scripts/render.py` | Validates `stack.yaml` and generates `README.md` | Only to change the layout or schema |
 | `CHANGELOG.md` | Decision history | Yes |
 | `UPDATE.md` | Weekly update procedure | Yes |
+| `.claude/skills/veille/` | Claude Code skill `/veille`: runs `UPDATE.md` in a Grok agent, then reviews the result | Yes |
 
 After any change to `stack.yaml`:
 
