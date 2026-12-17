@@ -1,6 +1,8 @@
 # Weekly update procedure
 
-Run this once a week, or when a frontier model is released. It can be given to an agent as is. Read `AGENTS.md` first.
+Run this once a week, or when a frontier model is released. Read `AGENTS.md` first.
+
+Two roles. A research agent can do sections 1, 2 and 4: it brings evidence and never changes a pick. Sections 3 and 5 belong to the reviewer and the owner: the owner decides, the reviewer applies and publishes.
 
 ## 1. Look for new releases
 
@@ -13,15 +15,15 @@ Open the vendor model pages and changelogs listed under `sources` (type `vendor`
 
 For each rule in `rules`, open its `evidence` sources.
 
-1. Is `why` still true? Update the numbers (score, rank, price) if they changed.
-2. Is the pick still the best candidate for this `when`? Apply the change criteria below.
+1. Is `why` still true? Update the numbers (score, rank, price) if they changed. Note the effort level each score was measured at.
+2. Is the pick still the best candidate for this `when`? If not, write the case in `open_questions` and in your report. Do not change the pick.
 3. Set `checked` to today's date only for rules you actually verified.
 
 If a source cannot be opened, leave the rule and its `checked` date unchanged and say so in your report.
 
-## 3. When to change a pick
+## 3. When to change a pick (reviewer and owner)
 
-Change a pick only if one of these is true:
+The reviewer checks each proposal against the list below and recommends. The owner decides. A pick changes only if one of these is true:
 
 - A different model, or the same model at a different effort, now ranks above the current pick on the benchmark that backs the rule.
 - The vendor replaced the model with a newer version in the same line, and no evidence shows a regression for this job.
@@ -34,9 +36,9 @@ When a pick changes, the old model becomes the fallback or goes to `avoid`, with
 
 ## 4. Work on the open questions
 
-Try to close at least one entry of `open_questions`: map a practitioner post to the rules it supports, fill a missing `api_id`, find evidence for a rule with `confidence: none`, or add a rule for a job with no pick. Delete the entry when it is closed.
+Try to close at least one entry of `open_questions`: map a practitioner post to the rules it supports, fill a missing `api_id`, find evidence for a rule with `confidence: none`, or find candidates for a job with no pick. Delete the entry when it is closed. An entry that needs a decision stays open until the owner decides.
 
-## 5. Publish
+## 5. Publish (reviewer, after the owner's approval)
 
 1. Set `updated` in `stack.yaml` to today's date.
 2. Run `python3 scripts/render.py`. Fix every error. Warnings are known gaps.
@@ -45,4 +47,4 @@ Try to close at least one entry of `open_questions`: map a practitioner post to 
 
 ## Report
 
-End with a short report: picks changed and why, rules you could not verify, open questions closed or added.
+End with a short report: decisions proposed and the evidence for each, rules you could not verify, open questions closed or added.

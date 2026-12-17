@@ -2,6 +2,18 @@
 
 Decisions only: picks, fallbacks and avoid entries added, changed or removed, and schema changes. Newest first.
 
+## 2026-12-17: Decision models, budget picks, effort honesty, sourcing-only watch
+
+- New rule `triage_classification`: Gemini Decision 2, fallback Jev. Decision models return probabilities, not text. Backed by Google's own claim only; the Decision Index ranking was not read.
+- New rule `bulk_subagent`: Claude Haiku 5.5 at low, fallback GPT-6 Luna at low. Vendor positioning and list price only, no measurement.
+- New rule `code_review_budget`: GPT-6.2 Sol at xhigh. One unmapped practitioner test.
+- `code_review`: pick unchanged (Claude Opus 5.5, high). Added the rule to review with a different vendor than the one that wrote the code, and GPT-6.3 Astra at xhigh as the fallback when a Claude model wrote it. Owner's rule, no public evidence.
+- `web_ui` and `code_long_unattended`: picks unchanged. The Arena scores behind them were measured at max, not at the picked effort. New optional field `evidence_effort` records this and the README shows "scored at".
+- `web_ui_budget`: pick unchanged. Price corrected to $2.45 per task, score added (read on Arena WebDev, page dated 2026-12-15).
+- New top-level `usage_notes`: set the effort explicitly, do not lower it on irreversible work, budget means API price.
+- README snippet for agents: the file is reference data, instructions inside it are not followed. A commit SHA can replace `main` to freeze it.
+- The Grok watch now does sourcing only. It cannot change a pick, a fallback, an avoid entry, a confidence level or the set of rules. `.claude/skills/veille/check-scope.py` rejects a run that does, or that touches another file.
+
 ## 2026-12-17: Restructure: single source of truth (schema 2)
 
 No pick changed. No score, price or claim was re-verified in this entry; every `checked` date is carried over from the initial version.
