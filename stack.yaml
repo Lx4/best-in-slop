@@ -3,7 +3,7 @@
 # Schema and rules: AGENTS.md. Weekly update procedure: UPDATE.md.
 
 schema: 2
-updated: "2026-12-17"
+updated: "2026-12-20"
 scope: >-
   One opinionated stack: the best pick for each job, with a budget pick where one exists.
   Each pick is an exact model, version and reasoning effort, because sibling versions
@@ -88,17 +88,24 @@ models:
   gemini-4-neon:
     name: "Gemini 4 Neon"
     vendor: Google
-    api_id: null
+    api_id: "gemini-4-neon"
     effort_param: thinking
     efforts: [low, medium, high, xhigh]
     default_effort: "high"
   gemini-4-carbon:
     name: "Gemini 4 Carbon"
     vendor: Google
-    api_id: null
+    api_id: "gemini-4-carbon"
     effort_param: thinking
     efforts: [low, medium, high]
     default_effort: "medium"
+  gemini-helium:
+    name: "Gemini Helium"
+    vendor: Google
+    api_id: "gemini-helium"
+    effort_param: thinking
+    efforts: [minimal, low, medium, high, xhigh]
+    default_effort: "high"
   gpt-image-2-6-sunburst:
     name: "GPT Image 2.6 Sunburst"
     vendor: OpenAI
@@ -109,7 +116,7 @@ models:
   gpt-image-2-5-sunburst:
     name: "GPT Image 2.5 Sunburst"
     vendor: OpenAI
-    api_id: null
+    api_id: "gpt-image-2.5-sunburst"
     effort_param: complexity
     efforts: null
     default_effort: null
@@ -123,7 +130,7 @@ models:
   nano-banana-2-1:
     name: "Nano Banana 2.1"
     vendor: Google
-    api_id: null
+    api_id: "gemini-nano-banana-2.1"
     effort_param: thinking
     efforts: null
     default_effort: null
@@ -179,13 +186,13 @@ rules:
     pick: { model: gpt-6-3-astra, effort: high, via: [codex, chatgpt] }
     evidence_effort: max
     why: >-
-      #1 on Arena WebDev (1,949 at $9.43 per task). Arena lists this model at max only,
+      #1 on Arena WebDev (1,942 at $9.47 per task). Arena lists this model at max only,
       so the score does not show that high is enough. OpenAI reports that reviewers
       preferred its sites to GPT-6.2 Astra in nearly 4 of 5 comparisons.
     how: "Raise the effort to max if the result at high is not good enough and the cost is acceptable."
     confidence: benchmark
     evidence: [arena-webdev, openai-astra-63-intro]
-    checked: "2026-12-17"
+    checked: "2026-12-20"
 
   - job: web_ui_design_system
     group: "Web, UI, artifacts"
@@ -202,10 +209,10 @@ rules:
     group: "Web, UI, artifacts"
     when: "Web or UI work where cost per task matters."
     pick: { model: gemini-4-neon, effort: xhigh, via: [api, gemini-app] }
-    why: "1,758 on Arena WebDev at $2.45 per task, against $9.43 for the first place."
+    why: "1,759 on Arena WebDev at $2.44 per task, against $9.47 for the first place."
     confidence: benchmark
     evidence: [arena-webdev]
-    checked: "2026-12-17"
+    checked: "2026-12-20"
 
   # ---- Coding with agents ----
   - job: code_implementation
@@ -225,24 +232,24 @@ rules:
     pick: { model: claude-fable-5-2, effort: xhigh, via: [claude-code] }
     evidence_effort: max
     why: >-
-      #1 on Agent Arena (1,433 at $10.99 per task). Arena lists this model at max only,
+      #1 on Agent Arena (1,448 at $11.01 per task). Arena lists this model at max only,
       so the score does not show that xhigh is enough.
     how: >-
       Claude Code sets Fable 5.2 to medium by default. Enter `/model fable`, then `/effort xhigh`.
       Raise the effort to max if the run fails at xhigh and the cost is acceptable.
     confidence: benchmark
     evidence: [arena-agent, claude-code-model-config]
-    checked: "2026-12-17"
+    checked: "2026-12-20"
 
   - job: code_small_verifiable
     group: "Coding with agents"
     when: "Small task whose result is easy to verify."
     pick: { model: gpt-6-3-astra, effort: medium, via: [codex] }
-    why: "Fast and cheap: 1,270 on Agent Arena at $0.80 per task."
+    why: "Fast and cheap: 1,313 on Agent Arena at $0.77 per task."
     how: "It tends to overengineer. Keep the scope small and review the diff."
     confidence: benchmark
     evidence: [arena-agent]
-    checked: "2026-12-17"
+    checked: "2026-12-20"
 
   - job: code_default_budget
     group: "Coding with agents"
@@ -253,7 +260,7 @@ rules:
       equals or exceeds Opus 5 at high on coding.
     confidence: vendor
     evidence: [anthropic-opus-55, claude-code-model-config]
-    checked: "2026-12-17"
+    checked: "2026-12-20"
 
   - job: code_perf_optimization
     group: "Coding with agents"
@@ -350,19 +357,19 @@ rules:
     group: "Images"
     when: "Best image quality."
     pick: { model: gpt-image-2-6-sunburst, effort: high, via: [api, chatgpt] }
-    why: "#1 on the Artificial Analysis image leaderboard (Elo 1,264). About $211 per 1k images. `high` is the default complexity."
+    why: "#1 on the Artificial Analysis image leaderboard (Elo 1,266). About $211 per 1k images. `high` is the default complexity."
     confidence: benchmark
     evidence: [aa-image, openai-image-guide]
-    checked: "2026-12-17"
+    checked: "2026-12-20"
 
   - job: image_mid
     group: "Images"
     when: "Good image quality at about one sixth of the price."
     pick: { model: nano-banana-3, effort: high, via: [api, gemini-app] }
-    why: "Elo 1,212, about $34 per 1k images."
+    why: "Elo 1,213, about $34 per 1k images."
     confidence: benchmark
     evidence: [aa-image, google-nano-banana-3]
-    checked: "2026-12-17"
+    checked: "2026-12-20"
 
   - job: image_budget
     group: "Images"
@@ -371,7 +378,7 @@ rules:
     why: "$15 per 1k images."
     confidence: vendor
     evidence: [bfl-flux-31]
-    checked: "2026-12-17"
+    checked: "2026-12-20"
 
   # ---- Video, audio, computer use ----
   - job: video_audio_understanding
@@ -445,7 +452,7 @@ avoid:
   - model: gpt-6-2-astra
     for: all
     why: >-
-      Lower scores than GPT-6.3 Astra on Arena WebDev (1,776, 4th) and Agent Arena.
+      Lower scores than GPT-6.3 Astra on Arena WebDev (1,777, 4th) and Agent Arena (1,247, 13th).
       No native audio or video, no Persistent mode.
     confidence: benchmark
     evidence: [arena-webdev, arena-agent, openai-astra-62-model]
@@ -480,14 +487,14 @@ open_questions:
   - "The four review rules rest on one practitioner and one test (105 replanted bugs). The numbers were read in the post text; the attached images were not read. What the score counts is not stated."
   - "DeepSeek V4.1 Flash 1214 at max scored 49 for $3.25 on the same test, level with GPT-6.2 Sol at xhigh. It is not in `models` yet: candidate for code_review_budget."
   - "code_review fallback: Gemini 4 Neon is picked on its public score. One private test reports it as weak on review."
-  - "api_id is null for several models (Gemini 4 Neon/Carbon, GPT-6.1 Terra, GPT-6.2 Sol, GPT Image, FLUX). Fill from vendor docs."
+  - "api_id is null for several models (GPT-6.1 Terra, GPT-6.2 Sol, GPT Image 2.6 Sunburst, FLUX 3.1 Image Fast, Jev, Claude Opus 5). Fill from vendor docs."
   - "Default effort of GPT-6.3 Astra is not recorded."
   - "web_ui and code_long_unattended pick an effort below the one their benchmark score was measured at (see `evidence_effort`). No public score exists at the picked effort."
   - "image_best: the effort at which the leaderboard score was measured is not recorded."
-  - "code_implementation: on Agent Arena, Gemini 4 Neon (xhigh) scores 1,331 at $2.55 per task and Claude Opus 5.5 (high) scores 1,281 at $2.44. The pick rests on practitioner reports only."
-  - "web_ui_budget: on Arena WebDev, GPT-6.2 Sol (max) scores 1,755 at $1.49 per task, against 1,758 at $2.45 for Gemini 4 Neon (xhigh)."
-  - "code_default_budget: Claude Sonnet 5.5 is a candidate. On Agent Arena it is listed at max only (1,277 at $4.69), so there is no comparison at the same price."
-  - "Gemini 4 Carbon against Gemini 4 Neon: reported as better in one private evaluation. Arena WebDev scores both at 1,758. Agent Arena scores Neon at 1,331 and Carbon at 1,310."
+  - "code_implementation: on Agent Arena, Gemini 4 Neon (xhigh) scores 1,342 at $2.55 per task and Claude Opus 5.5 (high) scores 1,286 at $2.41. The pick rests on practitioner reports only."
+  - "web_ui_budget: on Arena WebDev, Gemini Helium (xhigh) scores 1,755 at $1.06 per task and GPT-6.2 Sol (max) scores 1,755 at $1.48 per task, against 1,759 at $2.44 for Gemini 4 Neon (xhigh)."
+  - "code_default_budget: Claude Sonnet 5.5 is a candidate. On Agent Arena it is listed at max only (1,289 at $4.50), so there is no comparison at the same price."
+  - "Gemini 4 Carbon against Gemini 4 Neon: reported as better in one private evaluation. Arena WebDev scores Neon at 1,759 and Carbon at 1,757. Agent Arena scores Neon at 1,342 and Carbon at 1,314."
   - "code_review: the cross-vendor rule has no public evidence. A private test on 5 pull requests supports it but is not published."
   - "triage_classification: read the Artificial Analysis Decision Index ranking (scores load in the browser only) and confirm the place of Gemini Decision 2, Jev and GPT-6 Luna (Decisions)."
 
@@ -522,6 +529,9 @@ sources:
   # vendor: Google, BFL
   google-thinking: { type: vendor, url: "https://ai.google.dev/gemini-api/docs/thinking" }
   google-models: { type: vendor, url: "https://ai.google.dev/gemini-api/docs/models" }
+  google-pricing: { type: vendor, url: "https://ai.google.dev/gemini-api/docs/pricing" }
+  google-helium-blog: { type: vendor, url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" }
+  google-helium-docs: { type: vendor, url: "https://aistudio.google.com/docs/models/gemini-helium" }
   google-decision-2: { type: vendor, url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" }
   google-nano-banana-3: { type: vendor, url: "https://aistudio.google.com/docs/models/gemini-nano-banana-3" }
   bfl-flux-31: { type: vendor, url: "https://bfl.ai/blog/flux-3-1" }
