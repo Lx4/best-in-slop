@@ -2,6 +2,14 @@
 
 Decisions only: picks, fallbacks and avoid entries added, changed or removed, and schema changes. Newest first.
 
+## 2026-12-20: Weekly check (no pick changed)
+
+Re-checked, no pick changed.
+
+- Added Gemini Helium (`gemini-helium`, released 2026-12-18) to `models` and `sources`, and recorded it in `open_questions` as a `web_ui_budget` candidate (1,755 at $1.06 per task on Arena WebDev, against 1,759 at $2.44 for Gemini 4 Neon).
+- Refreshed Arena WebDev, Agent Arena and Artificial Analysis image scores and prices (2026-12-18 to 2026-12-20).
+- Filled verified `api_id` values from vendor docs for Gemini 4 Neon, Gemini 4 Carbon, Nano Banana 2.1 and GPT Image 2.5 Sunburst.
+
 ## 2026-12-17: Code review split in two jobs
 
 A practitioner test (105 replanted bugs, three posts) ranks Claude Opus 5.5 last at finding bugs, and its author uses Opus 5.5 to refute the findings of other models. The old `code_review` rule covered both jobs.
