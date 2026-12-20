@@ -8,7 +8,7 @@
 
 Best in Slot, for your AI gear.
 
-**Last updated: 2026-12-17** · [`stack.yaml`](stack.yaml) is the source of truth · [changelog](CHANGELOG.md) · ![check](https://github.com/Lx4/best-in-slop/actions/workflows/check.yml/badge.svg)
+**Last updated: 2026-12-20** · [`stack.yaml`](stack.yaml) is the source of truth · [changelog](CHANGELOG.md) · ![check](https://github.com/Lx4/best-in-slop/actions/workflows/check.yml/badge.svg)
 
 One opinionated stack: the best pick for each job, with a budget pick where one exists. Each pick is an exact model, version and reasoning effort, because sibling versions (for example GPT-6.2 Astra and GPT-6.3 Astra) perform very differently.
 
@@ -70,7 +70,7 @@ Good. [Open an issue](https://github.com/Lx4/best-in-slop/issues/new) with a lin
 
 | Model | For | Why | Backed by |
 | --- | --- | --- | --- |
-| GPT-6.2 Astra | everything | Lower scores than GPT-6.3 Astra on Arena WebDev (1,776, 4th) and Agent Arena. No native audio or video, no Persistent mode. | benchmark |
+| GPT-6.2 Astra | everything | Lower scores than GPT-6.3 Astra on Arena WebDev (1,777, 4th) and Agent Arena (1,247, 13th). No native audio or video, no Persistent mode. | benchmark |
 | Claude Opus 5 | everything | Opus 5 and older Opus are less capable and more expensive than Opus 5.5. | vendor |
 | GPT-6.3 Astra | `code_long_unattended` | It often needs supervision. Also reported as a poor personal assistant. | practitioner |
 | GPT Image 2.5 Sunburst | `image_best`, `image_mid`, `image_budget` | Replaced by GPT Image 2.6 Sunburst. | vendor |
@@ -83,10 +83,10 @@ Good. [Open an issue](https://github.com/Lx4/best-in-slop/issues/new) with a lin
 **`web_ui`**: New site, UI or artifact with no existing design system to follow.
 
 - Pick: GPT-6.3 Astra, `high`, in Codex / ChatGPT
-- Why: #1 on Arena WebDev (1,949 at $9.43 per task). Arena lists this model at max only, so the score does not show that high is enough. OpenAI reports that reviewers preferred its sites to GPT-6.2 Astra in nearly 4 of 5 comparisons.
+- Why: #1 on Arena WebDev (1,942 at $9.47 per task). Arena lists this model at max only, so the score does not show that high is enough. OpenAI reports that reviewers preferred its sites to GPT-6.2 Astra in nearly 4 of 5 comparisons.
 - How: Raise the effort to max if the result at high is not good enough and the cost is acceptable.
 - Evidence measured at `max`, not at the picked effort.
-- Backed by: benchmark · evidence: [arena-webdev](https://arena.ai/leaderboard/code/webdev), [openai-astra-63-intro](https://openai.com/index/introducing-gpt-6-3-astra) · checked 2026-12-17
+- Backed by: benchmark · evidence: [arena-webdev](https://arena.ai/leaderboard/code/webdev), [openai-astra-63-intro](https://openai.com/index/introducing-gpt-6-3-astra) · checked 2026-12-20
 
 **`web_ui_design_system`**: The result must follow an existing design system.
 
@@ -98,8 +98,8 @@ Good. [Open an issue](https://github.com/Lx4/best-in-slop/issues/new) with a lin
 **`web_ui_budget`**: Web or UI work where cost per task matters.
 
 - Pick: Gemini 4 Neon, thinking `xhigh`, in API / Gemini app
-- Why: 1,758 on Arena WebDev at $2.45 per task, against $9.43 for the first place.
-- Backed by: benchmark · evidence: [arena-webdev](https://arena.ai/leaderboard/code/webdev) · checked 2026-12-17
+- Why: 1,759 on Arena WebDev at $2.44 per task, against $9.47 for the first place.
+- Backed by: benchmark · evidence: [arena-webdev](https://arena.ai/leaderboard/code/webdev) · checked 2026-12-20
 
 ### Coding with agents
 
@@ -112,23 +112,23 @@ Good. [Open an issue](https://github.com/Lx4/best-in-slop/issues/new) with a lin
 **`code_long_unattended`**: Long agent run with nobody watching.
 
 - Pick: Claude Fable 5.2, `xhigh`, in Claude Code
-- Why: #1 on Agent Arena (1,433 at $10.99 per task). Arena lists this model at max only, so the score does not show that xhigh is enough.
+- Why: #1 on Agent Arena (1,448 at $11.01 per task). Arena lists this model at max only, so the score does not show that xhigh is enough.
 - How: Claude Code sets Fable 5.2 to medium by default. Enter `/model fable`, then `/effort xhigh`. Raise the effort to max if the run fails at xhigh and the cost is acceptable.
 - Evidence measured at `max`, not at the picked effort.
-- Backed by: benchmark · evidence: [arena-agent](https://arena.ai/leaderboard/agent), [claude-code-model-config](https://code.claude.com/docs/en/model-config) · checked 2026-12-17
+- Backed by: benchmark · evidence: [arena-agent](https://arena.ai/leaderboard/agent), [claude-code-model-config](https://code.claude.com/docs/en/model-config) · checked 2026-12-20
 
 **`code_small_verifiable`**: Small task whose result is easy to verify.
 
 - Pick: GPT-6.3 Astra, `medium`, in Codex
-- Why: Fast and cheap: 1,270 on Agent Arena at $0.80 per task.
+- Why: Fast and cheap: 1,313 on Agent Arena at $0.77 per task.
 - How: It tends to overengineer. Keep the scope small and review the diff.
-- Backed by: benchmark · evidence: [arena-agent](https://arena.ai/leaderboard/agent) · checked 2026-12-17
+- Backed by: benchmark · evidence: [arena-agent](https://arena.ai/leaderboard/agent) · checked 2026-12-20
 
 **`code_default_budget`**: Everyday coding where cost matters.
 
 - Pick: Claude Opus 5.5, `medium`, in Claude Code
 - Why: This is the Claude Code default. Anthropic reports that Opus 5.5 at medium equals or exceeds Opus 5 at high on coding.
-- Backed by: vendor · evidence: [anthropic-opus-55](https://platform.claude.com/docs/en/models/opus-5-5/overview), [claude-code-model-config](https://code.claude.com/docs/en/model-config) · checked 2026-12-17
+- Backed by: vendor · evidence: [anthropic-opus-55](https://platform.claude.com/docs/en/models/opus-5-5/overview), [claude-code-model-config](https://code.claude.com/docs/en/model-config) · checked 2026-12-20
 
 **`code_perf_optimization`**: Performance optimization of existing code.
 
@@ -179,20 +179,20 @@ Good. [Open an issue](https://github.com/Lx4/best-in-slop/issues/new) with a lin
 **`image_best`**: Best image quality.
 
 - Pick: GPT Image 2.6 Sunburst, complexity `high`, in API / ChatGPT
-- Why: #1 on the Artificial Analysis image leaderboard (Elo 1,264). About $211 per 1k images. `high` is the default complexity.
-- Backed by: benchmark · evidence: [aa-image](https://artificialanalysis.ai/image/leaderboard/text-to-image), [openai-image-guide](https://developers.openai.com/api/docs/guides/image-generation) · checked 2026-12-17
+- Why: #1 on the Artificial Analysis image leaderboard (Elo 1,266). About $211 per 1k images. `high` is the default complexity.
+- Backed by: benchmark · evidence: [aa-image](https://artificialanalysis.ai/image/leaderboard/text-to-image), [openai-image-guide](https://developers.openai.com/api/docs/guides/image-generation) · checked 2026-12-20
 
 **`image_mid`**: Good image quality at about one sixth of the price.
 
 - Pick: Nano Banana 3, thinking `high`, in API / Gemini app
-- Why: Elo 1,212, about $34 per 1k images.
-- Backed by: benchmark · evidence: [aa-image](https://artificialanalysis.ai/image/leaderboard/text-to-image), [google-nano-banana-3](https://aistudio.google.com/docs/models/gemini-nano-banana-3) · checked 2026-12-17
+- Why: Elo 1,213, about $34 per 1k images.
+- Backed by: benchmark · evidence: [aa-image](https://artificialanalysis.ai/image/leaderboard/text-to-image), [google-nano-banana-3](https://aistudio.google.com/docs/models/gemini-nano-banana-3) · checked 2026-12-20
 
 **`image_budget`**: Cheapest acceptable images, high volume.
 
 - Pick: FLUX 3.1 Image (Fast), in API
 - Why: $15 per 1k images.
-- Backed by: vendor · evidence: [bfl-flux-31](https://bfl.ai/blog/flux-3-1) · checked 2026-12-17
+- Backed by: vendor · evidence: [bfl-flux-31](https://bfl.ai/blog/flux-3-1) · checked 2026-12-20
 
 ### Video, audio, computer use
 
@@ -241,8 +241,9 @@ Good. [Open an issue](https://github.com/Lx4/best-in-slop/issues/new) with a lin
 | GPT-6.3 Astra | `gpt-6.3-astra` | effort | low, medium, high, xhigh, max. Also has a Persistent mode. | ? |
 | GPT-6.2 Sol | ? | effort | low, medium, high, xhigh, max. Rejects effort `none`. | ? |
 | GPT-6.1 Terra | ? | effort | none, low, medium, high, xhigh, max. | medium |
-| Gemini 4 Neon | ? | thinking | low, medium, high, xhigh. | high |
-| Gemini 4 Carbon | ? | thinking | low, medium, high. | medium |
+| Gemini 4 Neon | `gemini-4-neon` | thinking | low, medium, high, xhigh. | high |
+| Gemini 4 Carbon | `gemini-4-carbon` | thinking | low, medium, high. | medium |
+| Gemini Helium | `gemini-helium` | thinking | minimal, low, medium, high, xhigh. | high |
 | GPT Image 2.6 Sunburst | ? | complexity | low, medium, high. | high |
 | Nano Banana 3 | `gemini-nano-banana-3` | thinking | minimal, medium, high. | medium |
 | Claude Haiku 5.5 | `claude-haiku-5-5` | effort | low, medium, high, xhigh, max. | medium |
@@ -264,21 +265,21 @@ Known gaps in this stack. Do not read a missing pick as a recommendation.
 - The four review rules rest on one practitioner and one test (105 replanted bugs). The numbers were read in the post text; the attached images were not read. What the score counts is not stated.
 - DeepSeek V4.1 Flash 1214 at max scored 49 for $3.25 on the same test, level with GPT-6.2 Sol at xhigh. It is not in `models` yet: candidate for code_review_budget.
 - code_review fallback: Gemini 4 Neon is picked on its public score. One private test reports it as weak on review.
-- api_id is null for several models (Gemini 4 Neon/Carbon, GPT-6.1 Terra, GPT-6.2 Sol, GPT Image, FLUX). Fill from vendor docs.
+- api_id is null for several models (GPT-6.1 Terra, GPT-6.2 Sol, GPT Image 2.6 Sunburst, FLUX 3.1 Image Fast, Jev, Claude Opus 5). Fill from vendor docs.
 - Default effort of GPT-6.3 Astra is not recorded.
 - web_ui and code_long_unattended pick an effort below the one their benchmark score was measured at (see `evidence_effort`). No public score exists at the picked effort.
 - image_best: the effort at which the leaderboard score was measured is not recorded.
-- code_implementation: on Agent Arena, Gemini 4 Neon (xhigh) scores 1,331 at $2.55 per task and Claude Opus 5.5 (high) scores 1,281 at $2.44. The pick rests on practitioner reports only.
-- web_ui_budget: on Arena WebDev, GPT-6.2 Sol (max) scores 1,755 at $1.49 per task, against 1,758 at $2.45 for Gemini 4 Neon (xhigh).
-- code_default_budget: Claude Sonnet 5.5 is a candidate. On Agent Arena it is listed at max only (1,277 at $4.69), so there is no comparison at the same price.
-- Gemini 4 Carbon against Gemini 4 Neon: reported as better in one private evaluation. Arena WebDev scores both at 1,758. Agent Arena scores Neon at 1,331 and Carbon at 1,310.
+- code_implementation: on Agent Arena, Gemini 4 Neon (xhigh) scores 1,342 at $2.55 per task and Claude Opus 5.5 (high) scores 1,286 at $2.41. The pick rests on practitioner reports only.
+- web_ui_budget: on Arena WebDev, Gemini Helium (xhigh) scores 1,755 at $1.06 per task and GPT-6.2 Sol (max) scores 1,755 at $1.48 per task, against 1,759 at $2.44 for Gemini 4 Neon (xhigh).
+- code_default_budget: Claude Sonnet 5.5 is a candidate. On Agent Arena it is listed at max only (1,289 at $4.50), so there is no comparison at the same price.
+- Gemini 4 Carbon against Gemini 4 Neon: reported as better in one private evaluation. Arena WebDev scores Neon at 1,759 and Carbon at 1,757. Agent Arena scores Neon at 1,342 and Carbon at 1,314.
 - code_review: the cross-vendor rule has no public evidence. A private test on 5 pull requests supports it but is not published.
 - triage_classification: read the Artificial Analysis Decision Index ranking (scores load in the browser only) and confirm the place of Gemini Decision 2, Jev and GPT-6 Luna (Decisions).
 
 ## Sources
 
 - **benchmark**: [arena-webdev](https://arena.ai/leaderboard/code/webdev), [arena-agent](https://arena.ai/leaderboard/agent), [aa-models](https://artificialanalysis.ai/leaderboards/models), [aa-image](https://artificialanalysis.ai/image/leaderboard/text-to-image), [aa-decision](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index)
-- **vendor**: [openai-astra-63-intro](https://openai.com/index/introducing-gpt-6-3-astra), [openai-astra-63-model](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [openai-luna-model](https://developers.openai.com/api/docs/models/gpt-6-luna), [openai-astra-62-model](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [openai-models](https://developers.openai.com/api/docs/models), [openai-reasoning](https://developers.openai.com/api/docs/guides/reasoning), [openai-latest-model](https://developers.openai.com/api/docs/guides/latest-model), [openai-codex-models](https://developers.openai.com/codex/models), [openai-codex-changelog](https://developers.openai.com/codex/changelog), [openai-image-guide](https://developers.openai.com/api/docs/guides/image-generation), [openai-chatgpt-model-choice](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt), [anthropic-fable-52](https://platform.claude.com/docs/en/models/fable-5-2/overview), [anthropic-opus-55](https://platform.claude.com/docs/en/models/opus-5-5/overview), [anthropic-haiku-55](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [anthropic-haiku-55-prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5), [anthropic-pricing](https://platform.claude.com/docs/en/about-claude/pricing), [anthropic-effort](https://platform.claude.com/docs/en/build-with-claude/effort), [claude-code-model-config](https://code.claude.com/docs/en/model-config), [claude-code-changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [google-thinking](https://ai.google.dev/gemini-api/docs/thinking), [google-models](https://ai.google.dev/gemini-api/docs/models), [google-decision-2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/), [google-nano-banana-3](https://aistudio.google.com/docs/models/gemini-nano-banana-3), [bfl-flux-31](https://bfl.ai/blog/flux-3-1)
+- **vendor**: [openai-astra-63-intro](https://openai.com/index/introducing-gpt-6-3-astra), [openai-astra-63-model](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [openai-luna-model](https://developers.openai.com/api/docs/models/gpt-6-luna), [openai-astra-62-model](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [openai-models](https://developers.openai.com/api/docs/models), [openai-reasoning](https://developers.openai.com/api/docs/guides/reasoning), [openai-latest-model](https://developers.openai.com/api/docs/guides/latest-model), [openai-codex-models](https://developers.openai.com/codex/models), [openai-codex-changelog](https://developers.openai.com/codex/changelog), [openai-image-guide](https://developers.openai.com/api/docs/guides/image-generation), [openai-chatgpt-model-choice](https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt), [anthropic-fable-52](https://platform.claude.com/docs/en/models/fable-5-2/overview), [anthropic-opus-55](https://platform.claude.com/docs/en/models/opus-5-5/overview), [anthropic-haiku-55](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [anthropic-haiku-55-prompting](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5), [anthropic-pricing](https://platform.claude.com/docs/en/about-claude/pricing), [anthropic-effort](https://platform.claude.com/docs/en/build-with-claude/effort), [claude-code-model-config](https://code.claude.com/docs/en/model-config), [claude-code-changelog](https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md), [google-thinking](https://ai.google.dev/gemini-api/docs/thinking), [google-models](https://ai.google.dev/gemini-api/docs/models), [google-pricing](https://ai.google.dev/gemini-api/docs/pricing), [google-helium-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/), [google-helium-docs](https://aistudio.google.com/docs/models/gemini-helium), [google-decision-2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/), [google-nano-banana-3](https://aistudio.google.com/docs/models/gemini-nano-banana-3), [bfl-flux-31](https://bfl.ai/blog/flux-3-1)
 - **press**: [ppc-skydive](https://ppc.land/openais-skydive-lets-chatgpt-drive-a-mac-but-pro-users-in-europe-wait/)
 - **practitioner**: [x-huryn-1](https://x.com/PawelHuryn/status/2131505229463961958), [x-huryn-3](https://x.com/PawelHuryn/status/2132501380984086887), [x-huryn-2](https://x.com/PawelHuryn/status/2132477426252784012), [x-shumer](https://x.com/mattshumer_/status/2131543156097167558), [x-theo](https://x.com/theo/status/2132289660064067836), [x-myers](https://x.com/jonmyers/status/2132349163451118019), [x-mehul](https://x.com/mehulmpt/status/2131685789834850565)
 
