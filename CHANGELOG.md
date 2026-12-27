@@ -2,6 +2,18 @@
 
 Decisions only: picks, fallbacks and avoid entries added, changed or removed, and schema changes. Newest first.
 
+## 2026-12-27: Weekly check (no pick changed)
+
+Re-checked, no pick changed.
+
+- Added Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6 (`claude-sonnet-5-6`), both released 2026-12-21, to `models` and `sources`.
+- Recorded a pick change case in `open_questions` for the four rules that pick Claude Opus 5.5. Anthropic lists Opus 5.5 as Legacy and recommends Opus 5.6. The owner decides.
+- Refreshed Arena WebDev, Agent Arena and Artificial Analysis image scores and prices. Arena pages are dated 2026-12-23.
+- Read the Artificial Analysis Decision Index data. It scores Gemini Decision 2 at 78.63, 4th of 42 entries. Recorded this in `triage_classification` and in `open_questions`.
+- Mapped practitioner posts to `web_ui_design_system`, `code_implementation` and `code_perf_optimization`. Mapped practitioner opinion to `planning`. Confidence levels unchanged.
+- Added Bug Hunt Bench results for Claude Opus 5.6 to `code_review`. The bench counts planted bugs fixed.
+- Filled verified `api_id` values for GPT-6.2 Sol, GPT-6.1 Terra, GPT Image 2.6 Sunburst and Claude Opus 5. Recorded the default effort of GPT-6.3 Astra: medium.
+
 ## 2026-12-20: Weekly check (no pick changed)
 
 Re-checked, no pick changed.

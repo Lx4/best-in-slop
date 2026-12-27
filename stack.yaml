@@ -3,7 +3,7 @@
 # Schema and rules: AGENTS.md. Weekly update procedure: UPDATE.md.
 
 schema: 2
-updated: "2026-12-20"
+updated: "2026-12-27"
 scope: >-
   One opinionated stack: the best pick for each job, with a budget pick where one exists.
   Each pick is an exact model, version and reasoning effort, because sibling versions
@@ -40,6 +40,14 @@ models:
     effort_param: effort
     efforts: [low, medium, high, xhigh, max]
     default_effort: "high (API); medium (Claude Code)"
+  claude-opus-5-6:
+    name: "Claude Opus 5.6"
+    vendor: Anthropic
+    api_id: "claude-opus-5-6"
+    effort_param: effort
+    efforts: [low, medium, high, xhigh, max]
+    default_effort: "medium"
+    note: "Released 2026-12-21. Requires 30-day data retention unless the organization is eligible for zero data retention."
   claude-opus-5-5:
     name: "Claude Opus 5.5"
     vendor: Anthropic
@@ -47,10 +55,19 @@ models:
     effort_param: effort
     efforts: [low, medium, high, xhigh, max]
     default_effort: "medium"
+    note: "Listed as Legacy by Anthropic since Claude Opus 5.6. Still active."
+  claude-sonnet-5-6:
+    name: "Claude Sonnet 5.6"
+    vendor: Anthropic
+    api_id: "claude-sonnet-5-6"
+    effort_param: effort
+    efforts: [low, medium, high, xhigh, max]
+    default_effort: "medium"
+    note: "Released 2026-12-21. Thinking is always on."
   claude-opus-5:
     name: "Claude Opus 5"
     vendor: Anthropic
-    api_id: null
+    api_id: "claude-opus-5"
     effort_param: effort
     efforts: null
     default_effort: null
@@ -60,7 +77,7 @@ models:
     api_id: "gpt-6.3-astra"
     effort_param: effort
     efforts: [low, medium, high, xhigh, max]
-    default_effort: null
+    default_effort: "medium"
     note: "Also has a Persistent mode."
   gpt-6-2-astra:
     name: "GPT-6.2 Astra"
@@ -73,7 +90,7 @@ models:
   gpt-6-2-sol:
     name: "GPT-6.2 Sol"
     vendor: OpenAI
-    api_id: null
+    api_id: "gpt-6.2-sol"
     effort_param: effort
     efforts: [low, medium, high, xhigh, max]
     default_effort: null
@@ -81,7 +98,7 @@ models:
   gpt-6-1-terra:
     name: "GPT-6.1 Terra"
     vendor: OpenAI
-    api_id: null
+    api_id: "gpt-6.1-terra"
     effort_param: effort
     efforts: [none, low, medium, high, xhigh, max]
     default_effort: "medium"
@@ -109,7 +126,7 @@ models:
   gpt-image-2-6-sunburst:
     name: "GPT Image 2.6 Sunburst"
     vendor: OpenAI
-    api_id: null
+    api_id: "gpt-image-2.6-sunburst"
     effort_param: complexity
     efforts: [low, medium, high]
     default_effort: "high"
@@ -186,13 +203,13 @@ rules:
     pick: { model: gpt-6-3-astra, effort: high, via: [codex, chatgpt] }
     evidence_effort: max
     why: >-
-      #1 on Arena WebDev (1,942 at $9.47 per task). Arena lists this model at max only,
+      #1 on Arena WebDev (1,938 at $9.54 per task). Arena lists this model at max only,
       so the score does not show that high is enough. OpenAI reports that reviewers
       preferred its sites to GPT-6.2 Astra in nearly 4 of 5 comparisons.
     how: "Raise the effort to max if the result at high is not good enough and the cost is acceptable."
     confidence: benchmark
     evidence: [arena-webdev, openai-astra-63-intro]
-    checked: "2026-12-20"
+    checked: "2026-12-27"
 
   - job: web_ui_design_system
     group: "Web, UI, artifacts"
@@ -202,17 +219,17 @@ rules:
       - { model: claude-fable-5-2, effort: high, via: [claude-code] }
     why: "Practitioners report that GPT-6.3 Astra does not follow an existing design system."
     confidence: practitioner
-    evidence: []
-    checked: "2026-12-17"
+    evidence: [x-myers]
+    checked: "2026-12-27"
 
   - job: web_ui_budget
     group: "Web, UI, artifacts"
     when: "Web or UI work where cost per task matters."
     pick: { model: gemini-4-neon, effort: xhigh, via: [api, gemini-app] }
-    why: "1,759 on Arena WebDev at $2.44 per task, against $9.47 for the first place."
+    why: "1,762 on Arena WebDev at $2.43 per task, against $9.54 for the first place."
     confidence: benchmark
     evidence: [arena-webdev]
-    checked: "2026-12-20"
+    checked: "2026-12-27"
 
   # ---- Coding with agents ----
   - job: code_implementation
@@ -223,8 +240,8 @@ rules:
       Strong implementation model. It avoids the overengineering that practitioners
       report for GPT-6.3 Astra when it writes code (also seen in practitioner bug audits).
     confidence: practitioner
-    evidence: []
-    checked: "2026-12-17"
+    evidence: [x-huryn-2]
+    checked: "2026-12-27"
 
   - job: code_long_unattended
     group: "Coding with agents"
@@ -232,35 +249,37 @@ rules:
     pick: { model: claude-fable-5-2, effort: xhigh, via: [claude-code] }
     evidence_effort: max
     why: >-
-      #1 on Agent Arena (1,448 at $11.01 per task). Arena lists this model at max only,
+      #1 on Agent Arena (1,448 at $11.02 per task). Arena lists this model at max only,
       so the score does not show that xhigh is enough.
     how: >-
       Claude Code sets Fable 5.2 to medium by default. Enter `/model fable`, then `/effort xhigh`.
       Raise the effort to max if the run fails at xhigh and the cost is acceptable.
     confidence: benchmark
     evidence: [arena-agent, claude-code-model-config]
-    checked: "2026-12-20"
+    checked: "2026-12-27"
 
   - job: code_small_verifiable
     group: "Coding with agents"
     when: "Small task whose result is easy to verify."
     pick: { model: gpt-6-3-astra, effort: medium, via: [codex] }
-    why: "Fast and cheap: 1,313 on Agent Arena at $0.77 per task."
+    why: "Fast and cheap: 1,312 on Agent Arena at $0.79 per task."
     how: "It tends to overengineer. Keep the scope small and review the diff."
     confidence: benchmark
     evidence: [arena-agent]
-    checked: "2026-12-20"
+    checked: "2026-12-27"
 
   - job: code_default_budget
     group: "Coding with agents"
     when: "Everyday coding where cost matters."
     pick: { model: claude-opus-5-5, effort: medium, via: [claude-code] }
     why: >-
-      This is the Claude Code default. Anthropic reports that Opus 5.5 at medium
-      equals or exceeds Opus 5 at high on coding.
+      Since Claude Code 2.1.354, the default model is Claude Opus 5.6 on Pro, Max, Ultra, Team
+      and the Anthropic API. Enterprise still defaults to Opus 5.5. Opus 5.6 starts at effort
+      medium. Anthropic lists Opus 5.5 as Legacy and recommends Claude Opus 5.6.
+      Anthropic reports that Opus 5.5 at medium equals or exceeds Opus 5 at high on coding.
     confidence: vendor
     evidence: [anthropic-opus-55, claude-code-model-config]
-    checked: "2026-12-20"
+    checked: "2026-12-27"
 
   - job: code_perf_optimization
     group: "Coding with agents"
@@ -268,8 +287,8 @@ rules:
     pick: { model: gemini-4-neon, effort: high, via: [api, gemini-app] }
     why: "Practitioner reports only. `high` is the default thinking level."
     confidence: practitioner
-    evidence: []
-    checked: "2026-12-17"
+    evidence: [x-theo]
+    checked: "2026-12-27"
 
   # ---- Planning and review ----
   - job: planning
@@ -281,10 +300,13 @@ rules:
         effort: high
         via: [claude-code]
         note: "For example to orchestrate GPT-6.3 Astra workers (practitioner opinion)."
-    why: "No evidence recorded."
+    why: >-
+      Practitioner opinion only. One practitioner uses Opus 5.6 to orchestrate and to make
+      judgment calls, and says the same of Opus 5.5 before it. No benchmark compares models
+      for planning.
     confidence: none
-    evidence: []
-    checked: "2026-12-17"
+    evidence: [x-huryn-setup, x-shumer]
+    checked: "2026-12-27"
 
   - job: code_review
     group: "Planning and review"
@@ -298,14 +320,16 @@ rules:
     why: >-
       On a practitioner test (2 repos, 105 replanted bugs, find and fix), GPT-6.3 Astra at xhigh
       scored 63.3 for $23.27. Gemini 4 Neon at xhigh scored 60.4 for $34.13, Claude Fable 5.2 at max
-      58 for $139.65 and Claude Opus 5.5 at max 41.7 for $58.53. One practitioner, one test.
+      58 for $139.65 and Claude Opus 5.5 at max 41.7 for $58.53. Claude Opus 5.6, released later,
+      scored 58 at xhigh for $34.95 and 64.3 at max for $216.15. The score counts planted bugs fixed.
+      One practitioner, one test.
     how: >-
       Have the review done by a model from a different vendor than the model that wrote the code.
       This is the owner's rule: no public evidence is recorded for it yet.
       Have the findings checked before you act on them (see findings_verification).
     confidence: practitioner
-    evidence: [x-huryn-1, x-huryn-3]
-    checked: "2026-12-17"
+    evidence: [x-huryn-1, x-huryn-3, x-huryn-opus-56, bughunt-bench]
+    checked: "2026-12-27"
 
   - job: code_review_budget
     group: "Planning and review"
@@ -315,8 +339,8 @@ rules:
       On the same practitioner test, GPT-6.2 Sol at xhigh scored 49 for $3.89.
       Claude Fable 5.2 at xhigh also scored 49, for $61.01. GPT-6.3 Astra at max scored 64.7 for $27.16.
     confidence: practitioner
-    evidence: [x-huryn-3]
-    checked: "2026-12-17"
+    evidence: [x-huryn-3, bughunt-bench]
+    checked: "2026-12-27"
 
   - job: findings_verification
     group: "Planning and review"
@@ -336,8 +360,8 @@ rules:
       Since Claude Code 2.1.348, `/code-review` on Opus 5.5 and Fable below max effort
       hides minor findings. Add `--include-nits` to show them.
     confidence: practitioner
-    evidence: [x-huryn-2, claude-code-model-config, claude-code-changelog]
-    checked: "2026-12-17"
+    evidence: [x-huryn-2, x-huryn-setup, claude-code-model-config, claude-code-changelog]
+    checked: "2026-12-27"
 
   - job: bug_hunt_max_recall
     group: "Planning and review"
@@ -349,27 +373,27 @@ rules:
       reports beyond the planted bugs is noise.
     how: "Use it only when Claude Opus 5.5 checks the results (see findings_verification)."
     confidence: practitioner
-    evidence: [x-huryn-1, x-huryn-2]
-    checked: "2026-12-17"
+    evidence: [x-huryn-1, x-huryn-2, x-huryn-opus-56, bughunt-bench]
+    checked: "2026-12-27"
 
   # ---- Images ----
   - job: image_best
     group: "Images"
     when: "Best image quality."
     pick: { model: gpt-image-2-6-sunburst, effort: high, via: [api, chatgpt] }
-    why: "#1 on the Artificial Analysis image leaderboard (Elo 1,266). About $211 per 1k images. `high` is the default complexity."
+    why: "#1 on the Artificial Analysis image leaderboard (Elo 1,265). About $211 per 1k images. `high` is the default complexity."
     confidence: benchmark
     evidence: [aa-image, openai-image-guide]
-    checked: "2026-12-20"
+    checked: "2026-12-27"
 
   - job: image_mid
     group: "Images"
     when: "Good image quality at about one sixth of the price."
     pick: { model: nano-banana-3, effort: high, via: [api, gemini-app] }
-    why: "Elo 1,213, about $34 per 1k images."
+    why: "Elo 1,214, about $34 per 1k images."
     confidence: benchmark
     evidence: [aa-image, google-nano-banana-3]
-    checked: "2026-12-20"
+    checked: "2026-12-27"
 
   - job: image_budget
     group: "Images"
@@ -378,7 +402,7 @@ rules:
     why: "$15 per 1k images."
     confidence: vendor
     evidence: [bfl-flux-31]
-    checked: "2026-12-20"
+    checked: "2026-12-27"
 
   # ---- Video, audio, computer use ----
   - job: video_audio_understanding
@@ -388,7 +412,7 @@ rules:
     why: "It has native audio input and video understanding."
     confidence: vendor
     evidence: [openai-astra-63-model]
-    checked: "2026-12-17"
+    checked: "2026-12-27"
 
   - job: video_editing
     group: "Video, audio, computer use"
@@ -399,7 +423,7 @@ rules:
       The claim that Fable is better for editing is practitioner opinion, and the reports are mixed.
     confidence: vendor
     evidence: [openai-astra-63-intro]
-    checked: "2026-12-17"
+    checked: "2026-12-27"
 
   - job: computer_use
     group: "Video, audio, computer use"
@@ -410,7 +434,7 @@ rules:
       Availability differs by plan and region. No comparison with other vendors recorded.
     confidence: press
     evidence: [ppc-skydive]
-    checked: "2026-12-17"
+    checked: "2026-12-27"
 
   # ---- Triage and bulk work ----
   - job: triage_classification
@@ -426,11 +450,13 @@ rules:
       Decision models answer fixed questions with probabilities and write no text.
       Google reports 79 on the Artificial Analysis Decision Index, tied for first place,
       at $0.10 per 1M input tokens with free output and 120 to 170 ms latency.
-      It accepts text, image, audio, video and PDF. The index ranking itself was not read.
+      It accepts text, image, audio, video and PDF. On 2026-12-27 the index data scores
+      Gemini Decision 2 at 78.63, 4th of 42 entries, behind Drex Max v2.5 (80.70),
+      Koa Decisions (Preview) (80.64) and GLiDE v1.3 (79.14). Jev 1.16 scores 73.28.
     how: "Released 2026-12-15 in Early Access (Google AI Studio). Check that your account has access."
     confidence: vendor
-    evidence: [google-decision-2]
-    checked: "2026-12-17"
+    evidence: [google-decision-2, aa-decision]
+    checked: "2026-12-27"
 
   - job: bulk_subagent
     group: "Triage and bulk work"
@@ -445,7 +471,7 @@ rules:
     how: "In a long agent prompt, Haiku 5.5 at low can stop early or skip a check. Use medium there."
     confidence: vendor
     evidence: [anthropic-haiku-55, anthropic-haiku-55-prompting, anthropic-pricing, openai-luna-model]
-    checked: "2026-12-17"
+    checked: "2026-12-27"
 
 # Models not to use. `for` is "all" or a list of job ids.
 avoid:
@@ -479,25 +505,25 @@ avoid:
 
 # Known gaps. Close one by adding or fixing a rule, then delete the entry.
 open_questions:
-  - "Practitioner claims of web_ui_design_system, code_implementation, code_perf_optimization and one avoid entry are not mapped to a specific post yet."
-  - "planning has no evidence at all."
+  - "The avoid entry for GPT-6.3 Astra on code_long_unattended is not mapped to a specific post yet."
+  - "planning: the mapped posts are practitioner opinion about orchestration and judgment. They do not compare models for planning."
   - "Personal assistant: GPT-6.3 Astra is reported as poor, but there is no positive pick."
   - "No pick yet for: writing, research."
   - "computer_use has a single candidate and no comparison with other vendors."
-  - "The four review rules rest on one practitioner and one test (105 replanted bugs). The numbers were read in the post text; the attached images were not read. What the score counts is not stated."
-  - "DeepSeek V4.1 Flash 1214 at max scored 49 for $3.25 on the same test, level with GPT-6.2 Sol at xhigh. It is not in `models` yet: candidate for code_review_budget."
+  - "The four review rules rest on one practitioner and one test (Bug Hunt Bench, 105 replanted bugs). The score counts planted bugs fixed. Only fixed bugs count."
+  - "DeepSeek V4.1 Flash 1214 at max scored 49 for $3.25 on Bug Hunt Bench, level with GPT-6.2 Sol at xhigh. Mistral 5 Flash (max) also scored 49, for $12.17. Neither is in `models`. Both are candidates for code_review_budget."
   - "code_review fallback: Gemini 4 Neon is picked on its public score. One private test reports it as weak on review."
-  - "api_id is null for several models (GPT-6.1 Terra, GPT-6.2 Sol, GPT Image 2.6 Sunburst, FLUX 3.1 Image Fast, Jev, Claude Opus 5). Fill from vendor docs."
-  - "Default effort of GPT-6.3 Astra is not recorded."
+  - "api_id is null for FLUX 3.1 Image Fast and Jev. The BFL docs show the endpoint POST /v1/flux-3.1-image, with a mode parameter (fast or quality, default quality). It is not clear if this endpoint is the api_id of the Fast mode."
   - "web_ui and code_long_unattended pick an effort below the one their benchmark score was measured at (see `evidence_effort`). No public score exists at the picked effort."
-  - "image_best: the effort at which the leaderboard score was measured is not recorded."
-  - "code_implementation: on Agent Arena, Gemini 4 Neon (xhigh) scores 1,342 at $2.55 per task and Claude Opus 5.5 (high) scores 1,286 at $2.41. The pick rests on practitioner reports only."
-  - "web_ui_budget: on Arena WebDev, Gemini Helium (xhigh) scores 1,755 at $1.06 per task and GPT-6.2 Sol (max) scores 1,755 at $1.48 per task, against 1,759 at $2.44 for Gemini 4 Neon (xhigh)."
-  - "code_default_budget: Claude Sonnet 5.5 is a candidate. On Agent Arena it is listed at max only (1,289 at $4.50), so there is no comparison at the same price."
-  - "Gemini 4 Carbon against Gemini 4 Neon: reported as better in one private evaluation. Arena WebDev scores Neon at 1,759 and Carbon at 1,757. Agent Arena scores Neon at 1,342 and Carbon at 1,314."
+  - "image_best: Artificial Analysis lists the leader as GPT Image 2.6 Sunburst (max). OpenAI complexity levels are low, medium and high. Max is a quality setting, not a complexity level. The setting behind the score is not confirmed."
+  - "code_implementation: on Agent Arena, Gemini 4 Neon (xhigh) scores 1,337 at $2.55 per task and Claude Opus 5.5 (high) scores 1,288 at $2.36. Claude Opus 5.6 (high) scores 1,367 at $2.74. The pick rests on practitioner reports only."
+  - "web_ui_budget: on Arena WebDev, Gemini Helium (xhigh) scores 1,756 at $1.07 per task and GPT-6.2 Sol (max) scores 1,756 at $1.48 per task, against 1,762 at $2.43 for Gemini 4 Neon (xhigh). Claude Opus 5.6 (high) is 2nd, at 1,853 and $3.77 per task."
+  - "code_default_budget: Claude Sonnet 5.5 is a candidate. On Agent Arena, Claude Sonnet 5.5 (max) scores 1,291 at $4.34 and Claude Sonnet 5.6 (max) scores 1,344 at $2.88. Both are listed at max only."
+  - "Gemini 4 Carbon against Gemini 4 Neon: reported as better in one private evaluation. Arena WebDev scores Neon at 1,762 and Carbon at 1,758. Agent Arena scores Neon at 1,337 and Carbon at 1,314."
   - "code_review: the cross-vendor rule has no public evidence. A private test on 5 pull requests supports it but is not published."
-  - "triage_classification: read the Artificial Analysis Decision Index ranking (scores load in the browser only) and confirm the place of Gemini Decision 2, Jev and GPT-6 Luna (Decisions)."
-
+  - "triage_classification: the Artificial Analysis Decision Index data scores Gemini Decision 2 at 78.63, 4th of 42 entries. Google reports 79, tied for first. Drex Max v2.5 (80.70), Koa Decisions (Preview) (80.64) and GLiDE v1.3 (79.14) score higher. Jev 1.16 scores 73.28 and GPT-6 Luna (Decisions) scores 60.25. Decide if the pick stays."
+  - "Pick change case, rules that pick Claude Opus 5.5 (web_ui_design_system, code_implementation, code_default_budget, findings_verification): Anthropic released Claude Opus 5.6 on 2026-12-21, lists Opus 5.5 as Legacy, and recommends Opus 5.6. Since Claude Code 2.1.354, Opus 5.6 is the default Opus model on most plans, and saved Opus 5.5 picks move to 5.6. Opus 5.5 is still active. On Arena WebDev, Opus 5.6 (high) is 2nd (1,853), above Opus 5.5 (max, 1,820). On Agent Arena, Opus 5.6 (high) is 4th (1,367). Opus 5.5 (max) is 3rd (1,388), and Opus 5.5 (high) is 10th (1,288). On Bug Hunt Bench, Opus 5.6 scores above Opus 5.5 at every effort. Some practitioners report that Opus 5.6 over-engineers simple problems. The owner decides."
+  - "findings_verification: on 2026-12-24 the practitioner behind the review rules wrote that Opus 5.6 orchestrates and makes judgment calls, as Opus 5.5 did before. He did not compare the two for refuting findings."
 sources:
   # benchmarks
   arena-webdev: { type: benchmark, url: "https://arena.ai/leaderboard/code/webdev" }
@@ -520,6 +546,9 @@ sources:
   # vendor: Anthropic
   anthropic-fable-52: { type: vendor, url: "https://platform.claude.com/docs/en/models/fable-5-2/overview" }
   anthropic-opus-55: { type: vendor, url: "https://platform.claude.com/docs/en/models/opus-5-5/overview" }
+  anthropic-opus-56: { type: vendor, url: "https://platform.claude.com/docs/en/models/opus-5-6/overview" }
+  anthropic-sonnet-56: { type: vendor, url: "https://platform.claude.com/docs/en/models/sonnet-5-6/overview" }
+  anthropic-release-notes: { type: vendor, url: "https://platform.claude.com/docs/en/release-notes/overview" }
   anthropic-haiku-55: { type: vendor, url: "https://platform.claude.com/docs/en/models/haiku-5-5/overview" }
   anthropic-haiku-55-prompting: { type: vendor, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5" }
   anthropic-pricing: { type: vendor, url: "https://platform.claude.com/docs/en/about-claude/pricing" }
@@ -545,3 +574,6 @@ sources:
   x-theo: { type: practitioner, url: "https://x.com/theo/status/2132289660064067836" }
   x-myers: { type: practitioner, url: "https://x.com/jonmyers/status/2132349163451118019" }
   x-mehul: { type: practitioner, url: "https://x.com/mehulmpt/status/2131685789834850565" }
+  x-huryn-opus-56: { type: practitioner, url: "https://x.com/PawelHuryn/status/2135220625572552971" }
+  x-huryn-setup: { type: practitioner, url: "https://x.com/PawelHuryn/status/2136065076528287841" }
+  bughunt-bench: { type: practitioner, url: "https://bughunt.productcompass.pm/" }
