@@ -2,6 +2,14 @@
 
 Decisions only: picks, fallbacks and avoid entries added, changed or removed, and schema changes. Newest first.
 
+## 2026-12-29: Video creation and editing setups recorded (no pick changed)
+
+No pick, fallback, avoid entry or rule changed.
+
+- Recorded three video setups in `open_questions`: all-in-code documentary or motion graphics, hybrid cinematic film with generated shots, and editing raw footage. Also recorded workflow notes found in the sources.
+- No rule is added. Each rule needs a model pick, and no source read on 2026-12-29 names a model version or a reasoning effort for these setups. The owner decides if they become rules.
+- Added sources for the video tools (Remotion, HyperFrames, Cinematic Video Skill, Video Shotcraft, make-the-film, CineCode, Whisper) and for the practitioner posts on X.
+
 ## 2026-12-27: Weekly check (no pick changed)
 
 Re-checked, no pick changed.

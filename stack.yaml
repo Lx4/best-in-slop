@@ -3,7 +3,7 @@
 # Schema and rules: AGENTS.md. Weekly update procedure: UPDATE.md.
 
 schema: 2
-updated: "2026-12-27"
+updated: "2026-12-29"
 scope: >-
   One opinionated stack: the best pick for each job, with a budget pick where one exists.
   Each pick is an exact model, version and reasoning effort, because sibling versions
@@ -524,6 +524,11 @@ open_questions:
   - "triage_classification: the Artificial Analysis Decision Index data scores Gemini Decision 2 at 78.63, 4th of 42 entries. Google reports 79, tied for first. Drex Max v2.5 (80.70), Koa Decisions (Preview) (80.64) and GLiDE v1.3 (79.14) score higher. Jev 1.16 scores 73.28 and GPT-6 Luna (Decisions) scores 60.25. Decide if the pick stays."
   - "Pick change case, rules that pick Claude Opus 5.5 (web_ui_design_system, code_implementation, code_default_budget, findings_verification): Anthropic released Claude Opus 5.6 on 2026-12-21, lists Opus 5.5 as Legacy, and recommends Opus 5.6. Since Claude Code 2.1.354, Opus 5.6 is the default Opus model on most plans, and saved Opus 5.5 picks move to 5.6. Opus 5.5 is still active. On Arena WebDev, Opus 5.6 (high) is 2nd (1,853), above Opus 5.5 (max, 1,820). On Agent Arena, Opus 5.6 (high) is 4th (1,367). Opus 5.5 (max) is 3rd (1,388), and Opus 5.5 (high) is 10th (1,288). On Bug Hunt Bench, Opus 5.6 scores above Opus 5.5 at every effort. Some practitioners report that Opus 5.6 over-engineers simple problems. The owner decides."
   - "findings_verification: on 2026-12-24 the practitioner behind the review rules wrote that Opus 5.6 orchestrates and makes judgment calls, as Opus 5.5 did before. He did not compare the two for refuting findings."
+  - "Video creation and editing setups: the owner asked on 2026-12-29 to add them. They are stacks of tools, and each rule needs a model pick. No source read on 2026-12-29 names a model version or a reasoning effort for these setups. So no rule is added, and the setups are recorded here until the owner decides. The existing rule video_editing is unchanged."
+  - "Setup, all-in-code documentary or motion graphics: a coding agent writes the script, builds the scenes in code and renders an MP4 on the local machine, with no video-generation model. Repositories read on 2026-12-29: Remotion (remotion-dev/remotion, videos made with React); HyperFrames (heygen-com/hyperframes, HTML rendered to MP4, usable from Claude Code or Codex); Cinematic Video Skill (mylxsw/cinematic-video-skill, a Claude Code skill that turns a one-line brief into a motion-graphics film rendered with Remotion); Video Shotcraft (Vincentwei1021/video-shotcraft, product promos in Remotion for Claude Code and Codex, with 2.5D camera moves); make-the-film (JamesDimachkie/make-the-film, SKILL.md is 57 lines, install with npx skills add JamesDimachkie/make-the-film, the agent writes its own renderers and audio, with no Remotion); CineCode (sarpstar/cinecode, an agent writes the script, builds every frame in code, designs the sound and returns an MP4). Sources: gh-remotion, gh-hyperframes, gh-cinematic-video-skill, gh-video-shotcraft, gh-make-the-film, gh-cinecode, x-oliviscus-video-repos, x-roundtable-make-the-film, x-salim-editing-stacks. One post by tetsuoai on 2026-12-29 (x-tetsuo-opus-56-blender) says Claude Opus 5.6 wrote a film made in Blender from code, with no image or video models. One account, one film. Candidate model for this setup: not decided."
+  - "Setup, hybrid cinematic film with generated shots: Claude Code directs, and an image or video model makes the shots. PJ Ace posted a 5 minute film made with Seedance 2.6 on Higgsfield, at a stated cost of $19.5k+. In the thread, Claude Code ran the generations from the command line, filed every take and logged every job: 765 jobs, of which 435 Seedance videos and 265 Seedream 5.5 images. The process is in one file, MIRAGE.md, used with Claude Code and the Higgsfield CLI. The thread says Seedance 2.6 and 2.5 were used as a mix. tetsuoai posted a Warhammer film made in one Claude Code session: 53 hours, 1.7 billion tokens, 493 Seedance 2.5 video generations, 62 takes kept, 427 images, 8 voices and 54 lines. Neither post names ElevenLabs, Kling, Veo or Nano Banana, and neither names the Claude model version or the effort. Sources: x-pjace-mirage, x-tetsuo-warhammer. Candidate model for this setup: not decided."
+  - "Setup, editing raw footage: one post lists Claude Code + Whisper + FFmpeg for automated cuts, captions and rough edits, and Claude or Codex with a DaVinci Resolve MCP to control a professional timeline. Matti Haapoja wrote that Astra 6.3 edited a reel, made motion graphics and animated subtitles in DaVinci Resolve with no click. One account. A later post by the same account says 6.3 Astra was connected by MCP. Counterpoint, one account: EZheng66099, quoting dontbesilent, says AI can mostly cut verbal mistakes, pauses and repetitions, but moving a highlight line is a script decision, and even Claude Code with Opus cannot do that yet. The existing rule video_editing picks GPT-6.3 Astra (high) in Codex on a vendor claim. Sources: x-salim-editing-stacks, gh-whisper, x-matti-astra-resolve, x-matti-astra-resolve-mcp, x-ezheng-editing-limits."
+  - "Video workflow notes read on 2026-12-29. CineCode: the user approves the first two scenes as stills before the whole film is built, and picks the look from a board of stills from real films. make-the-film: test the riskiest shot before the rest, and optionally review a low-resolution workprint with sound before the full master. PJ Ace thread: run one take of a new prompt before four takes. These tips were not found in the sources read: put 2 or 3 visual references in the project folder first; generate the voice-over first and sync scenes to its timestamps; validate one 10-second pilot scene; mix code-built maps and timelines with still images animated in 2.5D parallax. Sources: gh-cinecode, gh-make-the-film, x-pjace-mirage."
 sources:
   # benchmarks
   arena-webdev: { type: benchmark, url: "https://arena.ai/leaderboard/code/webdev" }
@@ -577,3 +582,20 @@ sources:
   x-huryn-opus-56: { type: practitioner, url: "https://x.com/PawelHuryn/status/2135220625572552971" }
   x-huryn-setup: { type: practitioner, url: "https://x.com/PawelHuryn/status/2136065076528287841" }
   bughunt-bench: { type: practitioner, url: "https://bughunt.productcompass.pm/" }
+  # video tools and practitioner posts, added 2026-12-29
+  gh-remotion: { type: vendor, url: "https://github.com/remotion-dev/remotion" }
+  gh-hyperframes: { type: vendor, url: "https://github.com/heygen-com/hyperframes" }
+  gh-cinematic-video-skill: { type: vendor, url: "https://github.com/mylxsw/cinematic-video-skill" }
+  gh-video-shotcraft: { type: vendor, url: "https://github.com/Vincentwei1021/video-shotcraft" }
+  gh-make-the-film: { type: vendor, url: "https://github.com/JamesDimachkie/make-the-film" }
+  gh-cinecode: { type: vendor, url: "https://github.com/sarpstar/cinecode" }
+  gh-whisper: { type: vendor, url: "https://github.com/openai/whisper" }
+  x-oliviscus-video-repos: { type: practitioner, url: "https://x.com/oliviscusAI/status/2135311144739078373" }
+  x-roundtable-make-the-film: { type: practitioner, url: "https://x.com/RoundtableSpace/status/2127972272761938002" }
+  x-salim-editing-stacks: { type: practitioner, url: "https://x.com/salimediting/status/2116319241435516955" }
+  x-pjace-mirage: { type: practitioner, url: "https://x.com/PJaccetturo/status/2134308450759024821" }
+  x-tetsuo-warhammer: { type: practitioner, url: "https://x.com/tetsuoai/status/2126193714939007245" }
+  x-tetsuo-opus-56-blender: { type: practitioner, url: "https://x.com/tetsuoai/status/2137748277819068682" }
+  x-matti-astra-resolve: { type: practitioner, url: "https://x.com/MattiHaapoja/status/2131964003530289311" }
+  x-matti-astra-resolve-mcp: { type: practitioner, url: "https://x.com/MattiHaapoja/status/2133247658424692828" }
+  x-ezheng-editing-limits: { type: practitioner, url: "https://x.com/EZheng66099/status/2122860743091494970" }
